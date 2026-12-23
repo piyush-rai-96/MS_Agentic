@@ -1,0 +1,56 @@
+import { useNavigate } from 'react-router-dom';
+import { Select } from 'impact-ui/Select';
+import AppShell from './AppShell';
+import useSelectState from '../hooks/useSelectState';
+import { AlertIcon, AnalyticsIcon, DashboardIcon, SettingsIcon, TagIcon, WorkbenchIcon } from '../icons';
+
+export const MARKSMART_ROUTES = [
+  { value: 'decision-dashboard', label: 'Decision Dashboard', icon: <DashboardIcon />, path: '/marksmart/decision-dashboard' },
+  { value: 'workbench', label: 'Workbench', icon: <WorkbenchIcon /> },
+  { value: 'configuration', label: 'Configuration', icon: <SettingsIcon /> },
+  { value: 'markdown-strategy', label: 'Markdown Strategy', icon: <TagIcon /> },
+  { value: 'reports', label: 'Reports', icon: <AnalyticsIcon /> },
+  { value: 'alerts', label: 'Alerts', icon: <AlertIcon />, path: '/marksmart/alerts' },
+];
+
+const PRODUCT_OPTIONS = [
+  { label: 'Markdown(Markdown Optimization)', value: 'marksmart' },
+  { label: 'Pricing(Life-Cycle Pricing)', value: 'pricesmart' },
+];
+
+function ProductSwitcher() {
+  const navigate = useNavigate();
+  const select = useSelectState(PRODUCT_OPTIONS, PRODUCT_OPTIONS[0]);
+
+  return (
+    <Select
+      {...select}
+      width="170px"
+      minWidth="170px"
+      handleChange={(option) => {
+        select.setSelectedOptions(option);
+        if (option?.value !== 'marksmart') navigate('/home');
+      }}
+    />
+  );
+}
+
+/** Sidebar, header and Iris shared by every MarkSmart page. */
+export default function MarkSmartShell({ activeRoute, children }) {
+  return (
+    <AppShell
+      routes={MARKSMART_ROUTES}
+      activeRoute={activeRoute}
+      headerProps={{
+        title: <ProductSwitcher />,
+        showKeyboardShortcuts: true,
+        showHelpIcon: true,
+        showLanguageIcon: true,
+        enabledLocales: ['en-US'],
+      }}
+      irisProduct="marksmart"
+    >
+      {children}
+    </AppShell>
+  );
+}

@@ -1,0 +1,2332 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  font-family: 'Poppins', 'Manrope', system-ui, -apple-system, sans-serif;
+  color: #1f2b4d;
+  background: #fff;
+}
+
+:root {
+  --brand-blue: #0055af;
+  --brand-blue-hover: #00468f;
+  --text-muted: #7a8294;
+}
+
+/* ---------- App shell (post-login) ---------- */
+
+.app-shell {
+  display: flex;
+  height: 100%;
+  font-family: 'Manrope', sans-serif;
+}
+
+/* impact-ui's Sidebar (64px) and Header (56px) are position: fixed. */
+.app-main {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  padding: 56px 0 0 64px;
+}
+
+.app-content {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+}
+
+/* ---------- MarkSmart: Decision Dashboard ---------- */
+
+.dd-page {
+  display: flex;
+  flex-direction: column;
+  min-height: 100%;
+  background: #f4f5f9;
+}
+
+.dd-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 10px 16px;
+}
+
+.dd-toolbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.dd-filters {
+  background: #fff;
+}
+
+.dd-filters .impact-info-panel-container {
+  padding: 6px 16px;
+}
+
+.dd-filters
+  .impact-info-panel-container
+  .impact-info-panel-left-container
+  .impact-filter-dropdown-container
+  .impact-filter-dropdown-wrapper {
+  left: 12px;
+  margin-top: 6px;
+  border: 1px solid #e6e8ef;
+  border-radius: 12px;
+  box-shadow: 0 12px 32px rgba(20, 28, 64, 0.14), 0 2px 6px rgba(20, 28, 64, 0.06);
+}
+
+.dd-sections {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  padding: 16px;
+}
+
+.kpi-summary,
+.approval-alerts {
+  padding: 16px;
+  background: #fff;
+  border: 1px solid #e6e8ef;
+  border-radius: 12px;
+}
+
+.kpi-summary-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+.kpi-summary-title,
+.approval-alerts-title {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 600;
+  color: #1f2b4d;
+}
+
+.kpi-summary-strip {
+  position: relative;
+}
+
+.kpi-summary-track {
+  display: flex;
+  gap: 12px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+
+.kpi-summary-track::-webkit-scrollbar {
+  display: none;
+}
+
+.kpi-summary-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.kpi-card.MuiCard-root {
+  border-radius: 10px;
+  box-shadow: none;
+}
+
+.kpi-summary-track .kpi-card.MuiCard-root {
+  flex: 0 0 auto;
+  scroll-snap-align: start;
+}
+
+.kpi-card-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #1f2b4d;
+  white-space: nowrap;
+}
+
+.kpi-card-icon {
+  font-size: 20px;
+  line-height: 1;
+}
+
+.kpi-card-metrics {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(max-content, 1fr);
+  gap: 8px;
+  margin: 0;
+}
+
+.kpi-card-metric {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 6px 8px;
+  border-radius: 6px;
+}
+
+.kpi-card-metric dt {
+  font-size: 12px;
+  color: #60697d;
+  white-space: nowrap;
+}
+
+.kpi-card-metric dd {
+  margin: 0;
+  font-size: 12px;
+  font-weight: 600;
+  color: #1f2b4d;
+  white-space: nowrap;
+}
+
+/* Strategy KPIs: lavender gradient card, white bordered metric boxes. */
+.kpi-summary--strategy .kpi-card.MuiCard-root {
+  background: linear-gradient(180deg, #f5eefb 0%, #faf7fd 100%);
+  border: 1px solid #efe7f7;
+}
+
+.kpi-summary--strategy .kpi-card-metric {
+  background: #fff;
+  border: 1px solid #e3e5ee;
+}
+
+/* Business KPIs: white card, lavender metric pills in a 2x2 grid. */
+.kpi-summary--business .kpi-card.MuiCard-root {
+  background: #fff;
+  border: 1px solid #d9dde7;
+}
+
+.kpi-summary--business .kpi-card-metrics {
+  grid-auto-flow: row;
+  grid-template-columns: repeat(2, minmax(max-content, 1fr));
+}
+
+.kpi-summary--business .kpi-card-metric {
+  background: #f2f1fa;
+}
+
+.kpi-summary--business .kpi-summary-track .kpi-card.MuiCard-root {
+  min-width: 320px;
+}
+
+/* Arrow sits over a frosted fade so the clipped card reads as "more". */
+.kpi-summary-nav {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  width: 64px;
+  backdrop-filter: blur(3px);
+}
+
+.kpi-summary-nav--prev {
+  left: 0;
+  justify-content: flex-start;
+  background: linear-gradient(to right, #fff 30%, rgba(255, 255, 255, 0.4));
+}
+
+.kpi-summary-nav--next {
+  right: 0;
+  justify-content: flex-end;
+  background: linear-gradient(to left, #fff 30%, rgba(255, 255, 255, 0.4));
+}
+
+.approval-alerts-title {
+  margin-bottom: 12px;
+  font-size: 14px;
+}
+
+.approval-tabs .ia-tabList {
+  border: 1px solid #d9dde7;
+  border-radius: 8px;
+  padding: 0 8px;
+}
+
+.approval-tabs .ia-tab {
+  font-size: 13px;
+}
+
+.approval-tab-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.approval-tab-sparkle {
+  color: #8a8fd8;
+}
+
+.approval-tabs .impact-tab-panel {
+  padding-top: 8px;
+}
+
+/* Stage chips stretch to fill the row, separated by thin vertical rules. */
+.approval-stages {
+  display: flex;
+  align-items: center;
+  overflow-x: auto;
+}
+
+.approval-stage-divider {
+  flex-shrink: 0;
+  width: 1px;
+  height: 18px;
+  margin: 0 8px;
+  background: #e1e4eb;
+}
+
+.approval-stage.MuiCard-root {
+  flex: 1 0 auto;
+  width: auto;
+  max-width: none;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  border: 1px solid #c9ceda;
+  border-radius: 6px;
+  box-shadow: none;
+  font-size: 13px;
+  color: #1f2b4d;
+}
+
+.approval-stage svg {
+  flex-shrink: 0;
+}
+
+.approval-stage-label {
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.approval-stage-count {
+  margin-left: auto;
+  padding-left: 12px;
+  font-weight: 600;
+}
+
+.approval-stage-unit {
+  font-size: 11px;
+  color: #60697d;
+  white-space: nowrap;
+}
+
+.approval-stage-chevron {
+  flex-shrink: 0;
+  color: #60697d;
+}
+
+.approval-stage--empty .approval-stage-chevron {
+  color: #c4c8d4;
+}
+
+/* ---------- Alerts page ---------- */
+
+.alerts-body {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 12px 16px 16px;
+}
+
+.alerts-tabs {
+  background: #fff;
+  border: 1px solid #e6e8ef;
+  border-radius: 8px;
+  padding: 0 12px;
+}
+
+.alerts-tab-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.alert-summaries {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.alert-summary.MuiCard-root {
+  position: relative;
+  max-width: none;
+  overflow: visible;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border: 1px solid #e6e8ef;
+  border-radius: 8px;
+  box-shadow: none;
+  font-size: 12px;
+  color: #1f2b4d;
+}
+
+.alert-summary.MuiCard-root {
+  transition: background 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.alert-summary.MuiCard-root:hover {
+  border-color: #c3cbf7;
+  background: linear-gradient(90deg, #f3f5fe 0%, #ffffff 70%);
+}
+
+.alert-summary--selected.MuiCard-root,
+.alert-summary--selected.MuiCard-root:hover {
+  border-color: #7f91f0;
+  background: linear-gradient(90deg, #e4e8fc 0%, #f4f6fe 45%, #ffffff 100%);
+  box-shadow: 0 0 0 1px #7f91f0, 0 4px 12px rgba(79, 107, 237, 0.12);
+}
+
+/* Pointer from the selected card down to the table it filters. */
+.alert-summary--selected.MuiCard-root::after {
+  content: '';
+  position: absolute;
+  left: 14px;
+  bottom: -8px;
+  border-left: 6px solid transparent;
+  border-right: 6px solid transparent;
+  border-top: 7px solid #7f91f0;
+}
+
+.alert-summary-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.alert-summary-label {
+  font-weight: 500;
+}
+
+.alert-summary-count {
+  margin-left: auto;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+/* Alerts have no saved filters, so the strip only shows its label and "All Filters". */
+.alerts-filters .impact-info-panel-container .impact-info-panel-left-container .impact-filter-dropdown-container > .MuiChip-root,
+.alerts-filters .impact-info-panel-container .impact-info-panel-left-container .impact-filter-dropdown-container .impact-filter-dropdown-button,
+.alerts-filters .impact-filter-strip-separator {
+  display: none;
+}
+
+.alerts-table {
+  min-width: 0;
+}
+
+.alerts-table .ag-cell {
+  display: flex;
+  align-items: center;
+}
+
+.alerts-table-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* ---------- Iris replies ---------- */
+
+.iris-reply p {
+  margin: 0 0 6px;
+}
+
+.iris-reply ul {
+  margin: 0 0 6px;
+  padding-left: 18px;
+  list-style: disc;
+}
+
+.iris-reply li + li {
+  margin-top: 4px;
+}
+
+/* A new alert stays light yellow for about five seconds, then fades out. */
+.alerts-table .alert-row--new {
+  animation: alert-row-new 6.5s ease-in-out;
+}
+
+@keyframes alert-row-new {
+  0% {
+    background: #fff8d5;
+    box-shadow: inset 3px 0 0 #e1bc29;
+    transform: translateY(-6px);
+  }
+  7% {
+    transform: none;
+  }
+  77% {
+    background: #fff8d5;
+    box-shadow: inset 3px 0 0 #e1bc29;
+  }
+  100% {
+    background: transparent;
+    box-shadow: inset 3px 0 0 transparent;
+  }
+}
+
+/* ---------- Create Alert chooser & manual form ---------- */
+
+.create-choice-intro {
+  margin: 0 0 12px;
+  color: #60697d;
+}
+
+.create-choices {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.create-choice.MuiCard-root {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-width: none;
+  border: 1px solid #e6e8ef;
+  border-radius: 10px;
+  box-shadow: none;
+  transition: border-color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+}
+
+.create-choice.MuiCard-root:hover {
+  border-color: #c3cbf7;
+}
+
+.create-choice--selected.MuiCard-root,
+.create-choice--selected.MuiCard-root:hover {
+  border-color: #4259ee;
+  background: #f5f6fa;
+  box-shadow: 0 0 0 1px #4259ee;
+}
+
+.create-choice-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  color: #4f6bed;
+  background: #eef1fd;
+}
+
+.create-choice-icon--iris {
+  color: #4259ee;
+  background: #eceefd;
+}
+
+.create-choice-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #1f2b4d;
+}
+
+.create-choice-description {
+  font-size: 12px;
+  line-height: 1.5;
+  color: #60697d;
+}
+
+.manual-alert-form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.manual-alert-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+/* ---------- Iris Alert Copilot ---------- */
+/* Impact palette only: primary #4259ee, text #1f2b4d / #60697d, borders #d9dde7, surface #f5f6fa. */
+
+/* Hides the layout menu while Iris switches itself into full screen. */
+.iris-layout-switching .chatbot-greeting-window-menu-paper {
+  opacity: 0 !important;
+}
+
+.chatbot-modal-wrapper
+  .chatbot-component-container
+  .chatbot-greeting.is-full-screen.is-conversation
+  :is(.chatbot-greeting-composer-wrap, .chatbot-greeting-content) {
+  max-width: min(1080px, calc(100% - 64px));
+}
+
+.chatbot-component-container .iris-conversation-messages .iris-conversation-assistant-content:has(.copilot) {
+  flex: 1;
+  max-width: calc(100% - 34px);
+}
+
+.chatbot-component-container .iris-conversation-messages .iris-conversation-assistant-content:has(.copilot)
+  .iris-conversation-assistant-bubble {
+  width: 100%;
+  max-width: none;
+  box-sizing: border-box;
+}
+
+.copilot {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  font-size: 14px;
+  line-height: 1.6;
+  color: #1f2b4d;
+}
+
+.copilot + .copilot {
+  margin-top: 14px;
+}
+
+.copilot p {
+  margin: 0;
+}
+
+.copilot-section {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  animation: copilot-section-in 0.35s ease-out backwards;
+}
+
+@keyframes copilot-section-in {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.copilot-writing {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 4px 0;
+}
+
+.copilot-heading {
+  margin: 4px 0 0;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.4;
+  color: #1f2b4d;
+}
+
+.copilot-section:first-child > .copilot-heading {
+  margin-top: 0;
+}
+
+.copilot-bullets {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 0;
+  padding-left: 20px;
+  list-style: disc;
+}
+
+.copilot-bullets li::marker {
+  color: #60697d;
+}
+
+.copilot-muted {
+  color: #60697d;
+  font-size: 13px;
+}
+
+.copilot-eyebrow {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #7a8294;
+}
+
+.copilot-footnote,
+.copilot-hint {
+  font-size: 12px;
+  color: #7a8294;
+}
+
+.copilot-outcome {
+  font-size: 12px;
+  font-weight: 500;
+  color: #60697d;
+}
+
+.copilot .MuiCard-root {
+  max-width: none;
+  border: 1px solid #d9dde7;
+  border-radius: 8px;
+  box-shadow: none;
+}
+
+/* Workspace summary: one row of figures, no colour. */
+.copilot .copilot-summary.MuiCard-root {
+  display: flex;
+  flex-direction: column;
+}
+
+.copilot-summary-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 12px 16px;
+  border-bottom: 1px solid #d9dde7;
+}
+
+.copilot-summary-title {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.copilot-summary-subtitle {
+  font-size: 12px;
+  color: #7a8294;
+}
+
+.copilot-summary-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+}
+
+.copilot-stat {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 14px 16px;
+  border-right: 1px solid #d9dde7;
+}
+
+.copilot-stat:last-child {
+  border-right: 0;
+}
+
+.copilot-stat-value {
+  font-size: 22px;
+  font-weight: 600;
+  line-height: 1.2;
+  font-variant-numeric: tabular-nums;
+}
+
+.copilot-stat-label {
+  font-size: 12px;
+  color: #60697d;
+}
+
+/* Suggested questions. */
+.copilot-chip-row {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.copilot-prompts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(max(280px, calc(50% - 8px)), 1fr));
+  gap: 8px;
+}
+
+.copilot-prompts .copilot-prompt {
+  display: flex;
+  min-width: 0;
+}
+
+.copilot .copilot-prompts .copilot-prompt .MuiChip-root {
+  flex: 1;
+  max-width: none;
+  justify-content: flex-start;
+  height: auto;
+  min-height: 40px;
+  padding: 8px 12px;
+  border: 1px solid #d9dde7;
+  border-radius: 8px;
+  background: #fff;
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+
+.copilot .copilot-prompts .copilot-prompt .MuiChip-root:hover {
+  border-color: #4259ee;
+  background: #f5f6fa;
+}
+
+.copilot .copilot-prompts .copilot-prompt .MuiChip-root .MuiChip-icon {
+  flex-shrink: 0;
+  margin: 0 8px 0 0;
+  color: #60697d;
+}
+
+.copilot .copilot-prompts .copilot-prompt .MuiChip-root .MuiChip-label {
+  padding: 0;
+  font-size: 13px;
+  line-height: 1.4;
+  white-space: normal;
+  text-align: left;
+  color: #1f2b4d;
+}
+
+/* Category picker. */
+.copilot-categories {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(max(260px, calc(50% - 10px)), 1fr));
+  gap: 10px;
+}
+
+.copilot .copilot-category.MuiCard-root {
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start;
+  gap: 12px;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+
+.copilot .copilot-category.MuiCard-root:hover {
+  border-color: #4259ee;
+  background: #f5f6fa;
+}
+
+.copilot-category-text {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.copilot-category-title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-weight: 600;
+}
+
+.copilot-category-signal {
+  margin-top: 6px;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.copilot-stake {
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1.3;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Recommendation cards. */
+.copilot .copilot-opportunity.MuiCard-root {
+  display: flex;
+  flex-direction: column;
+  border-radius: 10px;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.copilot .copilot-opportunity.MuiCard-root:hover {
+  border-color: #b3bdf8;
+  box-shadow: 0 6px 18px rgba(31, 43, 77, 0.08);
+}
+
+.copilot-opportunity-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 18px 0;
+}
+
+.copilot-opportunity-icon {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  color: #4259ee;
+  background: #eceefd;
+}
+
+.copilot-opportunity-title {
+  flex: 1;
+  min-width: 220px;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.copilot-opportunity-main {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 8px 24px;
+  padding: 10px 18px;
+  font-size: 13px;
+}
+
+.copilot-opportunity-impact {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.copilot-opportunity-details > div {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.copilot-opportunity-details {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+  gap: 10px 24px;
+  padding: 0 18px 14px;
+}
+
+.copilot-opportunity-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 10px 18px;
+  border-top: 1px solid #d9dde7;
+}
+
+/* Category insight: finding, chart and figures. */
+.copilot-insight-chart {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 12px 16px 8px;
+}
+
+.copilot-insight .copilot-summary-stats {
+  border-top: 1px solid #d9dde7;
+}
+
+/* The review reads as two columns when there is room, keeping Confirm close. */
+@media (min-width: 1000px) {
+  .copilot-config-section:only-child .copilot-details {
+    grid-template-columns: repeat(2, minmax(100px, max-content) 1fr);
+  }
+}
+
+/* Settings adjustable on the review. */
+/* Words appear one after another, as if Iris is speaking. */
+.copilot-word {
+  animation: copilot-word-in 0.3s ease-out both;
+}
+
+@keyframes copilot-word-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* Business scope selection. */
+.copilot-scope {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.copilot-scope-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .copilot-word,
+  .copilot-section {
+    animation: none;
+  }
+}
+
+/* Configuration and summary. */
+.copilot .copilot-config.MuiCard-root {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(400px, 100%), 1fr));
+}
+
+.copilot-config-section {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 14px 16px;
+  border-bottom: 1px solid #d9dde7;
+}
+
+.copilot-config-title {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: #60697d;
+}
+
+.copilot-details {
+  display: grid;
+  grid-template-columns: minmax(110px, max-content) 1fr;
+  gap: 6px 16px;
+  margin: 0;
+  font-size: 13px;
+}
+
+.copilot-detail {
+  display: contents;
+}
+
+.copilot-detail dt {
+  color: #7a8294;
+}
+
+.copilot-detail dd {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+  font-weight: 500;
+}
+
+.copilot-coverage {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 12px;
+  font-size: 13px;
+  color: #60697d;
+}
+
+.copilot-coverage strong {
+  color: #1f2b4d;
+}
+
+.copilot-table-wrap {
+  flex-basis: 100%;
+  width: 100%;
+}
+
+/* Questions and confirmations. */
+.copilot .copilot-card.MuiCard-root {
+  overflow: visible;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.copilot-card-title {
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.copilot-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.copilot-field-label {
+  font-size: 12px;
+  font-weight: 600;
+  color: #60697d;
+}
+
+.copilot-form-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 16px;
+}
+
+.copilot-inline-input {
+  max-width: 240px;
+}
+
+.copilot-name-input,
+.copilot-name-input :is(.impact_inputbox_container, .MuiInputBase-root) {
+  width: min(440px, 100%);
+}
+
+.copilot-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.copilot-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.copilot .copilot-answered.MuiCard-root {
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start;
+  gap: 8px;
+  background: #f5f6fa;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.copilot-answered svg {
+  flex-shrink: 0;
+  margin-top: 2px;
+  color: #4259ee;
+}
+
+.copilot-answered-label {
+  display: block;
+  font-size: 12px;
+  font-weight: 400;
+  color: #7a8294;
+}
+
+.copilot-confirm,
+.copilot .copilot-change.MuiCard-root {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.copilot .copilot-change.MuiCard-root {
+  width: 100%;
+  background: #f5f6fa;
+}
+
+/* Success. */
+.copilot-success-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #4259ee;
+}
+
+.copilot-success-head .copilot-heading {
+  margin: 0;
+}
+
+.copilot .copilot-config.MuiCard-root:has(.copilot-success-keys) {
+  display: flex;
+  flex-direction: column;
+}
+
+.copilot-success-keys {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  border-bottom: 1px solid #d9dde7;
+}
+
+.copilot-success-keys > div {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 14px 16px;
+  border-right: 1px solid #d9dde7;
+}
+
+.copilot-success-keys > div:last-child {
+  border-right: 0;
+}
+
+.copilot-success-keys span {
+  font-size: 12px;
+  color: #7a8294;
+}
+
+.copilot-success-keys strong {
+  font-size: 15px;
+  font-weight: 600;
+}
+
+/* Iris step-by-step thinking: elapsed timer and the active step's detail line. */
+.chatbot-component-container .iris-thinking-live-header .iris-thinking-live-title {
+  flex: 1;
+}
+
+.iris-steps-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.iris-steps-elapsed {
+  text-transform: none;
+  font-size: 12px;
+  font-weight: 400;
+  color: #7a8294;
+  font-variant-numeric: tabular-nums;
+}
+
+.chatbot-component-container .iris-thinking-steps .iris-thinking-step-chip {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0;
+  border: 0;
+  background: none;
+}
+
+.chatbot-component-container .iris-thinking-steps .iris-thinking-step-chip span {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: #60697d;
+  font-family: inherit;
+  font-size: 13px;
+}
+
+.chatbot-component-container .iris-thinking-steps .iris-thinking-step-chip::before {
+  content: '';
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
+  background: #4259ee;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M19 9l1.25-2.75L23 5l-2.75-1.25L19 1l-1.25 2.75L15 5l2.75 1.25L19 9zm-7.5.5L9 4 6.5 9.5 1 12l5.5 2.5L9 20l2.5-5.5L17 12l-5.5-2.5z'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M19 9l1.25-2.75L23 5l-2.75-1.25L19 1l-1.25 2.75L15 5l2.75 1.25L19 9zm-7.5.5L9 4 6.5 9.5 1 12l5.5 2.5L9 20l2.5-5.5L17 12l-5.5-2.5z'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+/* ---------- Strategies table ---------- */
+
+.strategies-section {
+  min-width: 0;
+  background: #fff;
+  border: 1px solid #e6e8ef;
+  border-radius: 12px;
+  padding: 16px;
+}
+
+.strategies-section--expanded {
+  position: fixed;
+  inset: 0;
+  z-index: 1300;
+  border-radius: 0;
+  overflow: auto;
+}
+
+.strategies-toolbar,
+.strategies-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.strategies-actions .MuiButton-root[aria-pressed='true'][data-type='table-icon'] {
+  background-color: #e8ecfd;
+}
+
+.strategy-alerts {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 100%;
+}
+
+.strategy-alerts .MuiChip-root {
+  gap: 2px;
+  background: #fff;
+  border-color: #d9dde7;
+  color: #1f2b4d;
+}
+
+.strategy-alerts .MuiChip-deleteIcon {
+  margin: 0 4px 0 0;
+  color: #60697d;
+}
+
+.strategies-section .ag-row-pinned.strategies-total-row {
+  background-color: #eeedfa;
+  font-weight: 600;
+}
+
+.trend-chart-card .chart-container {
+  background: #fff;
+}
+
+/* Fallback for when the browser refuses requestFullscreen (e.g. embedded webviews). */
+.trend-chart-card .chart-container.expanded:not(:fullscreen) {
+  position: fixed;
+  inset: 0;
+  z-index: 1300;
+  border-radius: 0;
+}
+
+.chart-controls {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.level-filters-group {
+  padding: 20px 0;
+  border-bottom: 1px dashed #d9dde7;
+}
+
+.level-filters-group:first-child {
+  padding-top: 4px;
+}
+
+.level-filters-group:last-child {
+  border-bottom: none;
+}
+
+.level-filters-label {
+  margin: 0 0 12px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #1f2b4d;
+}
+
+.level-filters-required {
+  color: #da1e28;
+  margin-left: 2px;
+}
+
+.level-filters-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.level-filters-chips .MuiChip-root {
+  cursor: pointer;
+}
+
+.dd-content {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+
+.dd-content .impact_emptystate {
+  width: 100%;
+  max-width: 966px;
+  padding: 28px 24px 36px;
+  border: none;
+  border-radius: 12px;
+  background: #fff;
+}
+
+.dd-content .impact_center_svg {
+  height: auto;
+  margin: 0;
+}
+
+.dd-content .impact_paragraph {
+  margin: 12px 0 18px;
+}
+
+.dd-content .impact_heading:empty {
+  display: none;
+}
+
+/* ---------- Page shell ---------- */
+
+.login-page {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 560px;
+}
+
+.login-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-shrink: 0;
+  height: 56px;
+  padding: 0 24px;
+  background: #fff;
+  box-shadow: 0 2px 8px rgba(31, 43, 77, 0.08);
+  position: relative;
+  z-index: 2;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.brand-mark {
+  width: 34px;
+  height: 34px;
+  object-fit: contain;
+  /* The logo JPEG has a white background; blend it into the header. */
+  mix-blend-mode: multiply;
+}
+
+.brand-text {
+  display: flex;
+  flex-direction: column;
+  font-family: 'Manrope', sans-serif;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 0.02em;
+  color: #0f1c3f;
+}
+
+.brand-text small {
+  margin-top: 2px;
+  font-size: 6.5px;
+  font-weight: 700;
+  letter-spacing: 0.32em;
+}
+
+.platform-name {
+  font-size: 15px;
+  font-weight: 500;
+  color: #0f1c3f;
+}
+
+.login-body {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+
+/* ---------- Form ---------- */
+
+.login-form-pane {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 32px;
+}
+
+.login-card.ia-card {
+  border: 1px solid #dfe3ea;
+  border-radius: 8px;
+  box-shadow: 0 2px 10px rgba(31, 43, 77, 0.04);
+  animation: fade-up 0.6s ease-out both;
+}
+
+.login-form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.login-title {
+  margin: 0 0 24px;
+  font-size: 22px;
+  font-weight: 400;
+  text-align: center;
+  color: #1a1a1a;
+}
+
+.login-form label {
+  font-family: 'Poppins', sans-serif;
+  font-size: 13px;
+  color: #1f2b4d;
+}
+
+.field .impact_inputbox_container,
+.field .impact_inputbox_container_with_icons,
+.field .impact-input-wrapper {
+  width: 100%;
+}
+
+/* impact-ui renders Input helper text absolutely, so reserve room for it. */
+.field--error {
+  padding-bottom: 20px;
+}
+
+.forgot-password {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: -10px;
+}
+
+.forgot-btn.ia-btn {
+  padding: 0;
+  min-width: 0;
+  font-family: 'Poppins', sans-serif;
+  font-size: 13px;
+  color: var(--brand-blue);
+  text-decoration: none;
+}
+
+.form-error {
+  margin: 0;
+  font-size: 12px;
+  color: #d32f2f;
+}
+
+.signin-btn.ia-btn.ia-btn-contained {
+  height: 42px;
+  margin-top: 22px;
+  border-radius: 3px;
+  background-color: var(--brand-blue);
+  font-family: 'Poppins', sans-serif;
+  font-size: 14px;
+  font-weight: 400;
+  text-transform: none;
+}
+
+.signin-btn.ia-btn.ia-btn-contained:hover {
+  background-color: var(--brand-blue-hover);
+}
+
+.divider {
+  margin-top: 6px;
+  font-size: 14px;
+  color: var(--text-muted);
+  text-align: center;
+}
+
+.sso {
+  display: flex;
+  justify-content: center;
+}
+
+.google-btn.ia-btn.ia-btn-outlined {
+  justify-content: flex-start;
+  gap: 4px;
+  width: 220px;
+  height: 42px;
+  padding: 0 16px;
+  border: none;
+  border-radius: 3px;
+  background: #fff;
+  box-shadow: 0 2px 6px rgba(31, 43, 77, 0.18);
+  color: #1f2b4d;
+  font-family: 'Poppins', sans-serif;
+  font-size: 13px;
+  font-weight: 400;
+  text-transform: none;
+}
+
+.google-btn .ia-btn-icon {
+  width: auto;
+  margin-right: 10px;
+}
+
+.google-btn.ia-btn.ia-btn-outlined:hover {
+  background: #f8f9fb;
+  box-shadow: 0 3px 10px rgba(31, 43, 77, 0.22);
+}
+
+.help-text {
+  margin: 8px 0 0;
+  font-size: 13px;
+  color: var(--text-muted);
+  text-align: center;
+}
+
+.help-text a {
+  color: var(--brand-blue);
+  text-decoration: none;
+}
+
+.help-text a:hover {
+  text-decoration: underline;
+}
+
+/* ---------- Hero ---------- */
+
+.login-hero {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  padding: 12vh 7% 6vh;
+  border-left: 1px solid #e6e9ef;
+  background: linear-gradient(160deg, #fbfcfe 0%, #f3f6fb 100%);
+}
+
+.network-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.login-hero h2 {
+  position: relative;
+  margin: 0;
+  font-size: 22px;
+  font-weight: 400;
+  color: #1a1a1a;
+  animation: fade-up 0.6s 0.1s ease-out both;
+}
+
+.carousel {
+  position: relative;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-top: 9vh;
+  animation: fade-up 0.7s 0.2s ease-out both;
+}
+
+.imac {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: min(80%, 440px);
+  filter: drop-shadow(0 12px 24px rgba(31, 43, 77, 0.12));
+}
+
+.imac-display {
+  width: 100%;
+  border-radius: 10px;
+  overflow: hidden;
+  background: #111;
+}
+
+.imac-screen {
+  position: relative;
+  aspect-ratio: 16 / 9.4;
+  margin: 7px 7px 0;
+  border-radius: 2px;
+  overflow: hidden;
+  background: #fff;
+}
+
+.imac-chin {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 48px;
+  margin-top: 7px;
+  background: linear-gradient(#e9eaec, #cfd1d5);
+}
+
+.imac-badge {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #2b2b2e;
+}
+
+.imac-neck {
+  width: 24%;
+  height: 56px;
+  background: linear-gradient(90deg, #b9bcc2, #e4e6e9 45%, #c3c6cb);
+  clip-path: polygon(14% 0, 86% 0, 100% 100%, 0 100%);
+}
+
+.imac-base {
+  width: 30%;
+  height: 5px;
+  border-radius: 0 0 4px 4px;
+  background: linear-gradient(#c9ccd1, #a9adb3);
+}
+
+.slide {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transform: translateX(4%);
+  transition:
+    opacity 0.6s ease,
+    transform 0.6s ease;
+}
+
+.slide.active {
+  opacity: 1;
+  transform: none;
+}
+
+.carousel-dots {
+  display: flex;
+  gap: 10px;
+  margin-top: 9vh;
+}
+
+.carousel-dots button {
+  width: 7px;
+  height: 7px;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: #c9ced8;
+  cursor: pointer;
+  transition:
+    background 0.3s ease,
+    transform 0.3s ease;
+}
+
+.carousel-dots button.active {
+  background: var(--brand-blue);
+  transform: scale(1.15);
+}
+
+/* ---------- Mock screens inside the monitor ---------- */
+
+.mock {
+  height: 100%;
+  padding: 6% 6%;
+  font-family: 'Manrope', sans-serif;
+  font-size: 5px;
+  color: #33415c;
+}
+
+.mock-heading {
+  margin: 0 0 4px;
+  font-size: 5.5px;
+  font-weight: 600;
+  color: #7a8294;
+}
+
+.mock-heading + .mock-grid + .mock-heading {
+  margin-top: 10px;
+}
+
+.mock-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px 10px;
+}
+
+.mock-product {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px;
+  border-radius: 2px;
+  background: #fff;
+  box-shadow: 0 0.5px 2px rgba(31, 43, 77, 0.18);
+}
+
+.mock-icon {
+  flex-shrink: 0;
+  width: 13px;
+  height: 13px;
+  border-radius: 2px;
+}
+
+.mock-icon.muted {
+  background: #e5e9f5;
+}
+
+.mock-product-text {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5px;
+  min-width: 0;
+}
+
+.mock-product-text b {
+  font-weight: 700;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.mock-product-text i {
+  width: 80%;
+  height: 2px;
+  background: #e3e7ee;
+}
+
+.mock-toggle {
+  flex-shrink: 0;
+  width: 8px;
+  height: 4.5px;
+  border-radius: 3px;
+  background: #cfd5df;
+}
+
+.mock-toggle.on {
+  background: #3f6ae0;
+}
+
+.mock-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.mock-pill {
+  width: 30px;
+  height: 7px;
+  border-radius: 2px;
+  background: var(--brand-blue);
+}
+
+.mock-filters {
+  display: flex;
+  gap: 4px;
+  margin: 3px 0 7px;
+}
+
+.mock-filters span {
+  width: 18%;
+  height: 7px;
+  border: 0.5px solid #dfe3ea;
+  border-radius: 2px;
+}
+
+.mock-table {
+  border: 0.5px solid #e3e7ee;
+  border-radius: 2px;
+}
+
+.mock-row {
+  display: flex;
+  gap: 6%;
+  align-items: center;
+  height: 9px;
+  padding: 0 5px;
+  border-bottom: 0.5px solid #eef1f5;
+}
+
+.mock-row.header {
+  background: #f1f4fa;
+}
+
+.mock-row span {
+  height: 2px;
+  background: #d9dee8;
+}
+
+.mock-row.header span {
+  background: #a9b3c7;
+}
+
+.mock-kpis {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 4px;
+}
+
+.mock-kpi {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 3px 4px;
+  border: 0.5px solid #e3e7ee;
+  border-radius: 2px;
+}
+
+.mock-kpi i {
+  font-style: normal;
+  font-size: 4px;
+  color: #7a8294;
+}
+
+.mock-kpi b {
+  font-size: 6.5px;
+}
+
+.mock-charts {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+  height: 66%;
+  margin-top: 6px;
+}
+
+.mock-chart {
+  display: flex;
+  flex-direction: column;
+  padding: 4px;
+  border: 0.5px solid #e3e7ee;
+  border-radius: 2px;
+}
+
+.mock-chart-title {
+  width: 40%;
+  height: 2.5px;
+  background: #d9dee8;
+}
+
+.mock-bars {
+  flex: 1;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-around;
+  padding-top: 6px;
+  border-bottom: 0.5px solid #d9dee8;
+}
+
+.mock-bars span {
+  width: 9%;
+  background: #8ec5f5;
+  border-radius: 1px 1px 0 0;
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .login-card.ia-card,
+  .login-hero h2,
+  .carousel,
+  .slide {
+    animation: none;
+    transition: none;
+  }
+}
+
+@media (max-width: 860px) {
+  .login-body {
+    grid-template-columns: 1fr;
+  }
+
+  .login-hero {
+    display: none;
+  }
+}
+
+/* Iris speaks in short, separate bubbles; consecutive ones sit together. */
+.copilot p.copilot-bubble {
+  align-self: flex-start;
+  max-width: 640px;
+  padding: 7px 14px;
+  border: 1px solid #d9dde7;
+  border-radius: 4px 14px 14px 14px;
+  background: #fff;
+}
+
+.copilot .copilot-section:has(> .copilot-bubble) + .copilot-section:has(> .copilot-bubble) {
+  margin-top: -8px;
+}
+
+.copilot-insight-foot {
+  padding: 8px 16px;
+  border-top: 1px solid #d9dde7;
+}
+
+/* Setup questions: one open at a time, answered ones folded to a line. */
+.copilot .copilot-setup.MuiCard-root {
+  gap: 0;
+  max-width: 720px;
+}
+
+.copilot-setup-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 16px;
+}
+
+.copilot-setup-steps {
+  display: flex;
+  flex: 1;
+  justify-content: flex-end;
+  gap: 4px;
+}
+
+.copilot-setup-steps > span {
+  width: 24px;
+  height: 4px;
+  border-radius: 2px;
+  background: #d9dde7;
+  transition: background 0.3s ease;
+}
+
+.copilot-setup-steps > span.is-current {
+  background: #b3bdf8;
+}
+
+.copilot-setup-steps > span.is-done {
+  background: #4259ee;
+}
+
+.copilot .copilot-answers.impact_accordion_main_container {
+  gap: 0;
+  background: transparent;
+}
+
+.copilot .copilot-answers .accordion_main_container.MuiAccordion-root {
+  border: 0 !important;
+  border-top: 1px solid #d9dde7 !important;
+  border-radius: 0;
+  background: #fff;
+}
+
+.copilot .copilot-answers .accordion_main_container .accordion_header.MuiAccordionSummary-root {
+  height: auto;
+  min-height: 42px !important;
+  margin: 0 !important;
+  padding: 0 16px !important;
+  gap: 8px;
+  font-size: 13px;
+}
+
+.copilot .copilot-answers .accordion_header .MuiAccordionSummary-content {
+  flex-grow: 1 !important;
+  margin: 8px 0;
+}
+
+.copilot .copilot-answers .accordion_header .MuiAccordionSummary-expandIconWrapper {
+  width: 24px;
+  height: 24px;
+}
+
+.copilot .copilot-answers .accordion_body.MuiAccordionDetails-root {
+  padding: 4px 16px 14px !important;
+}
+
+.copilot-answer {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 8px;
+  text-align: left;
+}
+
+.copilot-answer svg {
+  flex-shrink: 0;
+  color: #3bb273;
+}
+
+.copilot-answer-title {
+  color: #60697d;
+  white-space: nowrap;
+}
+
+.copilot-answer-value {
+  flex: 1;
+  font-weight: 600;
+}
+
+.copilot-answer-change {
+  font-size: 12px;
+  color: #4259ee;
+}
+
+.copilot-question {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 14px 16px 16px;
+  border-top: 1px solid #d9dde7;
+  animation: copilot-section-in 0.35s ease-out backwards;
+  scroll-margin-bottom: 24px;
+}
+
+.copilot-question-prompt {
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.copilot-choices {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.copilot .copilot-choice.MuiCard-root {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+
+.copilot .copilot-choice.MuiCard-root:hover,
+.copilot .copilot-choice.MuiCard-root:focus-visible,
+.copilot .copilot-choice.MuiCard-root.is-selected {
+  border-color: #4259ee;
+  background: #eceefd;
+}
+
+.copilot-choice-key {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  border: 1px solid #d9dde7;
+  border-radius: 6px;
+  background: #fff;
+  font-size: 12px;
+  font-weight: 600;
+  color: #60697d;
+}
+
+.copilot-choice-label {
+  flex: 1;
+  font-weight: 500;
+}
+
+.copilot-own-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 8px;
+}
+
+.copilot-error {
+  font-size: 12px;
+  color: #da1e28;
+}
+
+/* Premium surfaces: soft depth, rounder corners, a gentle lift on anything clickable. */
+.copilot .copilot-summary.MuiCard-root,
+.copilot .copilot-opportunity.MuiCard-root,
+.copilot .copilot-setup.MuiCard-root,
+.copilot .copilot-config.MuiCard-root,
+.copilot .copilot-category.MuiCard-root,
+.copilot .copilot-review.MuiCard-root {
+  border-color: #e4e7f0;
+  border-radius: 14px;
+  box-shadow: 0 1px 2px rgba(13, 21, 44, 0.05), 0 10px 28px -16px rgba(13, 21, 44, 0.18);
+}
+
+.copilot .copilot-category.MuiCard-root,
+.copilot .copilot-opportunity.MuiCard-root {
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+.copilot .copilot-category.MuiCard-root:not(.is-done):hover,
+.copilot .copilot-opportunity.MuiCard-root:hover {
+  transform: translateY(-2px);
+  border-color: #b3bdf8;
+  background: #fff;
+  box-shadow: 0 16px 34px -18px rgba(66, 89, 238, 0.45);
+}
+
+.copilot .copilot-category.MuiCard-root.is-done {
+  cursor: default;
+  background: #f5f6fa;
+  box-shadow: none;
+}
+
+.copilot-category .copilot-opportunity-icon,
+.copilot-opportunity .copilot-opportunity-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #eceefd, #dfe3fd);
+}
+
+.copilot-category-status {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 8px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #4259ee;
+}
+
+.copilot-category.is-done .copilot-category-status {
+  color: #3bb273;
+}
+
+.copilot-insight-chart > p {
+  padding-bottom: 6px;
+}
+
+/* Review card. */
+.copilot .copilot-review.MuiCard-root {
+  display: flex;
+  flex-direction: column;
+  max-width: 820px;
+}
+
+.copilot-review-head {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 18px 20px;
+  background: linear-gradient(135deg, #eceefd 0%, #fff 75%);
+  border-bottom: 1px solid #e4e7f0;
+}
+
+.copilot-review-icon {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  color: #fff;
+  background: linear-gradient(135deg, #4259ee, #3649c6);
+  box-shadow: 0 8px 18px -8px rgba(66, 89, 238, 0.7);
+}
+
+.copilot-review-title {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.copilot-review-title strong {
+  font-size: 17px;
+  line-height: 1.35;
+  color: #0d152c;
+}
+
+.copilot-review-title span {
+  font-size: 12px;
+  color: #60697d;
+}
+
+.copilot-review-rule {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 16px 20px;
+}
+
+.copilot .copilot-review-rule > p {
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.45;
+  color: #0d152c;
+}
+
+.copilot-review-tiles {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+  gap: 10px;
+  margin: 0;
+  padding: 0 20px;
+}
+
+.copilot-review-tiles > div {
+  padding: 10px 14px;
+  border-radius: 10px;
+  background: #f5f6fa;
+}
+
+.copilot-review-tiles dt {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #7a8294;
+}
+
+.copilot-review-tiles dd {
+  margin: 2px 0 0;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.copilot-review-more {
+  padding: 8px 20px 12px;
+}
+
+.copilot-review .copilot-config-section {
+  border-top: 1px solid #e4e7f0;
+  border-bottom: 0;
+  padding: 14px 20px;
+}
+
+.copilot-review-foot {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 16px 20px 18px;
+  border-top: 1px solid #e4e7f0;
+  background: #fbfbfe;
+}
+
+/* Dropdowns and fields. */
+.copilot .ia-select-styled-dropdown-main-button,
+.copilot .copilot-name-input input,
+.copilot .copilot-own input {
+  border-radius: 10px;
+}
+
+.copilot .ia-select-styled-dropdown-main-button {
+  min-height: 38px;
+  box-shadow: 0 1px 2px rgba(13, 21, 44, 0.06);
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.copilot .ia-select-styled-dropdown-main-button:hover,
+.copilot .ia-select-styled-dropdown-main-button[aria-expanded='true'] {
+  border-color: #4259ee;
+  box-shadow: 0 0 0 3px #eceefd;
+}
+
+.copilot .ia-select-container-v3-styled-menu {
+  overflow: hidden;
+  padding: 6px;
+  border: 1px solid #e4e7f0;
+  border-radius: 14px;
+  box-shadow: 0 24px 48px -16px rgba(13, 21, 44, 0.28), 0 4px 12px rgba(13, 21, 44, 0.08);
+  animation: copilot-section-in 0.18s ease-out;
+}
+
+.copilot .ia-select-container-v3-styled-menu .ia-select-option {
+  margin: 2px 0;
+  border-radius: 8px;
+}
+
+.copilot .ia-select-container-v3-styled-menu .ia-select-option:hover,
+.copilot .ia-select-container-v3-styled-menu .ia-select-option--selected {
+  background: #eceefd;
+}
+
+.copilot .copilot-choice.MuiCard-root {
+  border-radius: 10px;
+}
+
+.copilot .copilot-answers .accordion_header.MuiAccordionSummary-root:hover {
+  background: #f5f6fa;
+}
