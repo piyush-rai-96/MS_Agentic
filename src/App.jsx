@@ -4,6 +4,7 @@ import LoginPage from './pages/LoginPage';
 import HomePage from './pages/HomePage';
 import DecisionDashboardPage from './pages/DecisionDashboardPage';
 import AlertsPage from './pages/AlertsPage';
+import AutoClearancePage from './pages/AutoClearancePage';
 
 function RequireAuth({ children }) {
   return isAuthenticated() ? children : <Navigate to="/login" replace />;
@@ -34,6 +35,14 @@ export default function App() {
         element={
           <RequireAuth>
             <AlertsPage />
+          </RequireAuth>
+        }
+      />
+      <Route
+        path="/marksmart/auto-clearance"
+        element={
+          <RequireAuth>
+            <AutoClearancePage />
           </RequireAuth>
         }
       />

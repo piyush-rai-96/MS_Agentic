@@ -37,7 +37,7 @@ const channelsText = (channels) => joinWords(channels.map((c) => (c === 'Email' 
 
 // ---------- Configuration cards ----------
 
-function DetailList({ rows }) {
+export function DetailList({ rows }) {
   return (
     <dl className="copilot-details">
       {rows.map(([label, value]) => (

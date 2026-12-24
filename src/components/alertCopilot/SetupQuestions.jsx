@@ -4,6 +4,7 @@ import { Badge } from 'impact-ui/Badge';
 import { Button } from 'impact-ui/Button';
 import { Card } from 'impact-ui/Card';
 import { Input } from 'impact-ui/Input';
+import { Skeleton } from 'impact-ui/Skeleton';
 import { levelError, levelParam, pickerValues, setupQuestion } from '../../data/alertCopilot';
 import { CheckCircleIcon } from '../../icons';
 import { useCopilot } from './conversation';
@@ -76,9 +77,11 @@ function CustomPicker({ draft, kind, onChoose }) {
   );
 }
 
-function Choices({ draft, question, onChoose, revisit }) {
+function Choices({ question, onChoose, revisit, renderExtra }) {
+  // Hints that explain rather than count need their own line under the label.
+  const stacked = question.options.some((o) => String(o.hint ?? '').length > 24);
   return (
-    <div className="copilot-choices">
+    <div className={`copilot-choices${stacked ? ' is-stacked' : ''}`}>
       {question.options.map((option, i) => (
         <Card
           key={option.id}
@@ -89,30 +92,29 @@ function Choices({ draft, question, onChoose, revisit }) {
           onClick={() => onChoose(option.patch)}
         >
           <span className="copilot-choice-key">{i + 1}</span>
-          <span className="copilot-choice-label">{option.label}</span>
-          {option.hint && <span className="copilot-hint">{option.hint}</span>}
+          <span className="copilot-choice-text">
+            <span className="copilot-choice-label">{option.label}</span>
+            {option.hint && <span className="copilot-hint">{option.hint}</span>}
+          </span>
           {option.recommended && <Badge label="Recommended" color="info" variant="subtle" size="small" />}
         </Card>
       ))}
-      {question.custom && <CustomLevel draft={draft} onChoose={onChoose} />}
-      {question.picker && <CustomPicker draft={draft} kind={question.picker} onChoose={onChoose} />}
+      {renderExtra?.(question, onChoose)}
+      {question.tip && <span className="copilot-hint">{question.tip}</span>}
     </div>
   );
 }
 
 /**
  * Iris's follow-up questions, asked one at a time. Each answer folds into a single line that
- * can be opened again to change it, right up until the alert is created.
+ * can be opened again to change it, right up until the flow is closed. `questions` holds the
+ * answered ones and the current one; `renderExtra` adds a flow's own inputs under the choices.
  */
-export function SetupQuestions({ draftId }) {
-  const { drafts, actions } = useCopilot();
-  const draft = drafts[draftId];
+export function GuidedQuestions({ keys, questions, index, closed, onChoose, renderExtra, busy, title = 'A few quick questions' }) {
   const [openKey, setOpenKey] = useState('');
   const active = useRef(null);
-  const firstIndex = useRef(draft.queueIndex);
-  const total = draft.queue.length;
-  const index = draft.queueIndex;
-  const closed = draft.status !== 'draft';
+  const firstIndex = useRef(index);
+  const total = keys.length;
 
   // Keep the next question on screen as the earlier ones fold away.
   useEffect(() => {
@@ -121,8 +123,8 @@ export function SetupQuestions({ draftId }) {
     return () => clearTimeout(timer);
   }, [index]);
 
-  const answered = draft.queue.slice(0, index).map((key, i) => {
-    const question = setupQuestion(draft, key);
+  const answered = questions.slice(0, index).map((question, i) => {
+    const key = keys[i];
     return {
       value: key,
       disabled: closed,
@@ -138,10 +140,10 @@ export function SetupQuestions({ draftId }) {
         openKey === key && !closed ? (
           <Choices
             revisit
-            draft={draft}
             question={question}
+            renderExtra={renderExtra}
             onChoose={(patch) => {
-              actions.choose(draftId, i, patch);
+              onChoose(i, patch);
               setOpenKey('');
             }}
           />
@@ -149,27 +151,58 @@ export function SetupQuestions({ draftId }) {
     };
   });
 
-  const current = index < total && !closed ? setupQuestion(draft, draft.queue[index]) : null;
+  const current = index < total && !closed ? questions[index] : null;
 
   return (
     <Card className="copilot-card copilot-setup" padding="0" minHeight="auto">
       <div className="copilot-setup-head">
-        <span className="copilot-card-title">{index < total ? 'A few quick questions' : 'Your answers'}</span>
-        <span className="copilot-setup-steps" aria-hidden="true">
-          {draft.queue.map((key, i) => (
-            <span key={key} className={i < index ? 'is-done' : i === index ? 'is-current' : undefined} />
-          ))}
-        </span>
-        <span className="copilot-hint">{index < total ? `${index + 1} of ${total}` : `${total} of ${total} answered`}</span>
+        <span className="copilot-card-title">{index < total ? title : 'Your answers'}</span>
+        {total > 1 && (
+          <>
+            <span className="copilot-setup-steps" aria-hidden="true">
+              {keys.map((key, i) => (
+                <span key={key} className={i < index ? 'is-done' : i === index ? 'is-current' : undefined} />
+              ))}
+            </span>
+            <span className="copilot-hint">{index < total ? `${index + 1} of ${total}` : `${total} of ${total} answered`}</span>
+          </>
+        )}
       </div>
       {answered.length > 0 && <Accordion className="copilot-answers" data={answered} expanded={openKey} setExpanded={setOpenKey} />}
-      {current && (
-        <div key={draft.queue[index]} ref={active} className="copilot-question">
+      {busy && (
+        <div className="copilot-question copilot-writing" role="status">
+          <span className="copilot-hint">{busy}…</span>
+          <Skeleton variant="text" width={280} height={10} />
+        </div>
+      )}
+      {current && !busy && (
+        <div key={keys[index]} ref={active} className="copilot-question">
           <span className="copilot-question-prompt">{current.prompt}</span>
           {current.note && <span className="copilot-hint">Why I recommend it: {current.note}</span>}
-          <Choices draft={draft} question={current} onChoose={(patch) => actions.choose(draftId, index, patch)} />
+          <Choices question={current} renderExtra={renderExtra} onChoose={(patch) => onChoose(index, patch)} />
         </div>
       )}
     </Card>
+  );
+}
+
+/** The questions behind a new alert. */
+export function SetupQuestions({ draftId }) {
+  const { drafts, actions } = useCopilot();
+  const draft = drafts[draftId];
+  return (
+    <GuidedQuestions
+      keys={draft.queue}
+      questions={draft.queue.slice(0, draft.queueIndex + 1).map((key) => setupQuestion(draft, key))}
+      index={draft.queueIndex}
+      closed={draft.status !== 'draft'}
+      onChoose={(index, patch) => actions.choose(draftId, index, patch)}
+      renderExtra={(question, onChoose) => (
+        <>
+          {question.custom && <CustomLevel draft={draft} onChoose={onChoose} />}
+          {question.picker && <CustomPicker draft={draft} kind={question.picker} onChoose={onChoose} />}
+        </>
+      )}
+    />
   );
 }

@@ -2,12 +2,13 @@ import { useNavigate } from 'react-router-dom';
 import { Select } from 'impact-ui/Select';
 import AppShell from './AppShell';
 import useSelectState from '../hooks/useSelectState';
-import { AlertIcon, AnalyticsIcon, DashboardIcon, SettingsIcon, TagIcon, WorkbenchIcon } from '../icons';
+import { AlertIcon, AnalyticsIcon, ClearanceIcon, DashboardIcon, SettingsIcon, TagIcon, WorkbenchIcon } from '../icons';
 
 export const MARKSMART_ROUTES = [
   { value: 'decision-dashboard', label: 'Decision Dashboard', icon: <DashboardIcon />, path: '/marksmart/decision-dashboard' },
   { value: 'workbench', label: 'Workbench', icon: <WorkbenchIcon /> },
   { value: 'configuration', label: 'Configuration', icon: <SettingsIcon /> },
+  { value: 'auto-clearance', label: 'Auto Clearance', icon: <ClearanceIcon />, path: '/marksmart/auto-clearance' },
   { value: 'markdown-strategy', label: 'Markdown Strategy', icon: <TagIcon /> },
   { value: 'reports', label: 'Reports', icon: <AnalyticsIcon /> },
   { value: 'alerts', label: 'Alerts', icon: <AlertIcon />, path: '/marksmart/alerts' },
@@ -36,7 +37,7 @@ function ProductSwitcher() {
 }
 
 /** Sidebar, header and Iris shared by every MarkSmart page. */
-export default function MarkSmartShell({ activeRoute, children }) {
+export default function MarkSmartShell({ activeRoute, irisMode, children }) {
   return (
     <AppShell
       routes={MARKSMART_ROUTES}
@@ -49,6 +50,7 @@ export default function MarkSmartShell({ activeRoute, children }) {
         enabledLocales: ['en-US'],
       }}
       irisProduct="marksmart"
+      irisMode={irisMode}
     >
       {children}
     </AppShell>

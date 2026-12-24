@@ -40,7 +40,7 @@ const CATEGORY_ICONS = {
   governance: ShieldOutlineIcon,
 };
 
-function greeting() {
+export function greeting() {
   const hour = new Date().getHours();
   if (hour < 12) return 'Good morning';
   return hour < 17 ? 'Good afternoon' : 'Good evening';
@@ -269,7 +269,7 @@ function InsightCard({ label, analysis }) {
 
 // ---------- Welcome ----------
 
-function FigureCard({ title, subtitle, figures }) {
+export function FigureCard({ title, subtitle, figures }) {
   return (
     <Card className="copilot-summary" padding="0" minHeight="auto">
       <div className="copilot-summary-head">

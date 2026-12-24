@@ -2113,9 +2113,23 @@ body {
   color: #60697d;
 }
 
+.copilot-choice-text {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
 .copilot-choice-label {
   flex: 1;
   font-weight: 500;
+}
+
+.is-stacked .copilot-choice-text {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
 }
 
 .copilot-own-row {
@@ -2380,4 +2394,465 @@ body {
   .copilot .copilot-categories {
     grid-template-columns: repeat(4, minmax(0, 1fr));
   }
+}
+
+/* ---------- Auto Clearance page ---------- */
+
+.clearance-filter-strip .impact-info-panel-container .impact-info-panel-left-container .impact-filter-dropdown-container > .MuiChip-root,
+.clearance-filter-strip .impact-info-panel-container .impact-info-panel-left-container .impact-filter-dropdown-container .impact-filter-dropdown-button {
+  display: none;
+}
+
+.clearance-signals {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+/* The three portfolio views, in one pastel blue. */
+.clearance-signal.MuiCard-root {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  max-width: none;
+  border: 1px solid #e4e8fc;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #f1f3fe 0%, #fbfcff 100%);
+  box-shadow: none;
+  color: #1f2b4d;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.clearance-signal.MuiCard-root:hover {
+  border-color: #b3bdf8;
+  box-shadow: 0 8px 20px -14px rgba(66, 89, 238, 0.55);
+}
+
+.clearance-signal-icon {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  color: #4259ee;
+  background: #e4e8fc;
+}
+
+.clearance-signal-body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.clearance-signal-label {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.clearance-signal-meta {
+  font-size: 12px;
+  color: #60697d;
+}
+
+.clearance-signal-value {
+  font-size: 20px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.clearance-signal-go {
+  flex-shrink: 0;
+  color: #b3bdf8;
+}
+
+.clearance-signal:hover .clearance-signal-go {
+  color: #4259ee;
+}
+
+@media (max-width: 1100px) {
+  .clearance-signal-icon,
+  .clearance-signal-go {
+    display: none;
+  }
+}
+
+.clearance-filters {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.clearance-name {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  min-width: 0;
+}
+
+.clearance-name > :first-child {
+  min-width: 0;
+  overflow: hidden;
+}
+
+.clearance-name > :not(:first-child) {
+  flex-shrink: 0;
+}
+
+.clearance-ask {
+  margin-left: auto;
+}
+
+/* A light Iris button: pale blue with a blue sparkle. */
+.clearance-name .clearance-ask button {
+  width: 28px;
+  min-width: 28px;
+  height: 28px;
+  padding: 0;
+  border: 1px solid #e4e8fc;
+  border-radius: 8px;
+  background: #f1f3fe;
+}
+
+.clearance-name .clearance-ask button:hover {
+  border-color: #b3bdf8;
+  background: #e4e8fc;
+}
+
+/* Impact sets the icon colour with !important, so this has to as well. */
+.clearance-name .clearance-ask button.ia-btn svg {
+  margin: 0;
+  color: #4259ee !important;
+}
+
+.clearance-name .clearance-ask button.ia-btn svg path {
+  fill: #4259ee !important;
+}
+
+/* The hover card replaces the tooltip's own bubble. */
+.impact-tooltip-container.secondary-tooltip .MuiTooltip-tooltip:has(.clearance-peek) {
+  display: block;
+  max-width: 340px;
+  padding: 0;
+  border: 1px solid #d9dde7;
+  color: #1f2b4d;
+}
+
+.clearance-peek {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: 320px;
+  padding: 14px 16px;
+  font-size: 12px;
+  line-height: 1.45;
+}
+
+.clearance-peek header {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+}
+
+.clearance-peek header strong {
+  font-size: 14px;
+}
+
+.clearance-peek header > span,
+.clearance-peek dt {
+  color: #60697d;
+}
+
+.clearance-peek dl {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin: 0;
+  padding: 8px 10px;
+  border-radius: 8px;
+  background: #f5f6fa;
+}
+
+.clearance-peek dd {
+  margin: 2px 0 0;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.clearance-peek ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.clearance-peek li {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 3px 0;
+}
+
+.clearance-peek li span:last-child {
+  color: #60697d;
+}
+
+.clearance-peek li span.is-late {
+  color: #ab3939;
+}
+
+.clearance-peek p {
+  margin: 0;
+  padding-top: 10px;
+  border-top: 1px solid #d9dde7;
+  font-weight: 600;
+}
+
+
+.clearance-page .alerts-table .impact-table-main-container {
+  margin-bottom: 0;
+}
+
+.clearance-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  padding: 10px 16px;
+  border-top: 1px solid #d9dde7;
+  font-size: 13px;
+}
+
+.clearance-row-text {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 220px;
+}
+
+.clearance-row-text strong {
+  font-weight: 600;
+}
+
+/* ---------- Auto Clearance in Iris ---------- */
+
+.clearance-head-side {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.clearance-check {
+  display: grid;
+  grid-template-columns: minmax(180px, 1.4fr) minmax(80px, 0.7fr) minmax(120px, 1fr) auto;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 16px;
+  font-size: 13px;
+}
+
+.clearance-check + .clearance-check {
+  border-top: 1px solid #d9dde7;
+}
+
+.clearance-compare {
+  display: grid;
+  grid-template-columns: minmax(150px, 1.2fr) 1fr 1fr;
+  gap: 0 16px;
+  padding: 12px 20px;
+  border-top: 1px solid #d9dde7;
+  font-size: 13px;
+}
+
+.clearance-compare-row {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: subgrid;
+  align-items: center;
+  padding: 7px 0;
+}
+
+.clearance-compare-row + .clearance-compare-row {
+  border-top: 1px solid #d9dde7;
+}
+
+.clearance-notes {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 0 20px 14px;
+}
+
+.clearance-adjust {
+  width: 100%;
+}
+
+.copilot-success-keys.clearance-keys {
+  border-bottom: 0;
+}
+
+.copilot-success-keys.clearance-keys strong {
+  overflow-wrap: anywhere;
+}
+
+@container copilot (max-width: 620px) {
+  .clearance-check {
+    grid-template-columns: 1fr auto;
+    gap: 4px 12px;
+  }
+}
+
+/* One line per class: name, the deciding fact and its fix, stock value and the next step. */
+.clearance-class {
+  display: grid;
+  grid-template-columns: minmax(150px, 1fr) minmax(240px, 1.7fr) 96px 144px;
+  align-items: center;
+  gap: 8px 16px;
+  padding: 14px 20px;
+  font-size: 13px;
+}
+
+.copilot-summary-head + .clearance-class,
+.clearance-plan + .clearance-class,
+.clearance-class + .clearance-class {
+  border-top: 1px solid #d9dde7;
+}
+
+.clearance-class-name,
+.clearance-class-fact,
+.clearance-class-stake {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 5px;
+  min-width: 0;
+}
+
+.clearance-class-fact {
+  line-height: 1.4;
+}
+
+.clearance-class .progressbar_layout {
+  width: 200px;
+  min-width: 0;
+}
+
+.clearance-class .progress_container .progressbar_label_container {
+  font-size: 12px;
+  margin-bottom: 3px;
+}
+
+.clearance-class .progress_container .progressbar_status .MuiLinearProgress-root {
+  height: 6px;
+}
+
+.clearance-class-fix {
+  font-size: 12px;
+  font-weight: 600;
+  color: #4259ee;
+}
+
+.clearance-class-stake {
+  align-items: flex-end;
+  gap: 2px;
+}
+
+.clearance-class-stake strong {
+  font-size: 14px;
+}
+
+.clearance-class-stake span {
+  font-size: 12px;
+  color: #60697d;
+}
+
+.clearance-class-action {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.clearance-class-action button {
+  white-space: nowrap;
+}
+
+.clearance-advice {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 16px;
+  padding: 12px 20px;
+  border-top: 1px solid #d9dde7;
+  background: #f5f6fa;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.clearance-advice > span {
+  flex: 1;
+  min-width: 220px;
+}
+
+.clearance-plan {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr 1fr;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.copilot-summary-head + .clearance-plan {
+  border-top: 1px solid #d9dde7;
+}
+
+.clearance-plan li {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 12px 16px;
+  font-size: 13px;
+}
+
+.clearance-plan li + li {
+  border-left: 1px solid #d9dde7;
+}
+
+.clearance-plan.is-even {
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+}
+
+.clearance-card-foot {
+  padding: 8px 16px;
+  border-top: 1px solid #d9dde7;
+}
+
+/* Follow-ups are full sentences, so they read as a list. */
+.copilot-prompts.clearance-suggestions {
+  grid-template-columns: minmax(0, 720px);
+}
+
+/* Only the newest reply offers follow-ups, and not once the next question is on its way. */
+.iris-conversation-assistant-row:has(~ .iris-conversation-user-row) .clearance-suggestions,
+.iris-conversation-assistant-row:has(~ .iris-conversation-assistant-row) .clearance-suggestions {
+  display: none;
+}
+
+@container copilot (max-width: 620px) {
+  .clearance-class {
+    grid-template-columns: 1fr auto;
+  }
+
+  .clearance-plan {
+    grid-template-columns: 1fr;
+  }
+
+  .clearance-plan li + li {
+    border-top: 1px solid #d9dde7;
+    border-left: 0;
+  }
+
 }

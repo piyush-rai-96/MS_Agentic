@@ -3,7 +3,10 @@ import { ChatBotComponent } from 'impact-ui/Chatbot';
 import { getCurrentUser } from '../auth';
 import { CopilotContext } from './alertCopilot/conversation';
 import useAlertCopilot from './alertCopilot/useAlertCopilot';
+import { ClearanceContext } from './clearance/context';
+import useClearanceCopilot from './clearance/useClearanceCopilot';
 import { alertActions } from '../data/alertStore';
+import { clearanceActions } from '../data/autoClearance/store';
 import { getStrategyKpiTotals, getStrategyTable, getUpcomingPcds, STRATEGY_PERIOD_LABEL } from '../data/strategies';
 
 const usd = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 });
@@ -225,7 +228,7 @@ async function setIrisLayout(target) {
   document.body.classList.remove('iris-layout-switching');
 }
 
-/** Iris side panel for the current product, greeting the signed-in user. */
+/** Iris for the current product, greeting the signed-in user. */
 export default function IrisChat({ open, onOpenChange, product, request }) {
   const user = getCurrentUser();
   const fullName = user?.name ?? 'there';
@@ -236,6 +239,8 @@ export default function IrisChat({ open, onOpenChange, product, request }) {
   const [mode, setMode] = useState('general');
   const [session, setSession] = useState(0);
   const pending = useRef([]);
+  // Delivers the reply still being worked on, so a second request never overlaps it.
+  const deliver = useRef(null);
   const modelRef = useRef(model);
   modelRef.current = model;
 
@@ -246,6 +251,7 @@ export default function IrisChat({ open, onOpenChange, product, request }) {
    * pause. With `steps`, the pause shows Iris's step-by-step progress spread across `delay`.
    */
   const respond = useCallback((userText, render, { immediate = false, delay, steps } = {}) => {
+    deliver.current?.();
     const stamp = Date.now();
     if (userText) {
       setMessages((prev) => [
@@ -283,14 +289,18 @@ export default function IrisChat({ open, onOpenChange, product, request }) {
       ticker = setInterval(tick, 250);
       pending.current.push(ticker);
     }
-    pending.current.push(
-      setTimeout(() => {
-        clearInterval(ticker);
-        reply(steps?.length ? { thinking: completedThinking(steps, Date.now() - stamp) } : undefined);
-        setThinking(undefined);
-        setIsThinking(false);
-      }, duration),
-    );
+    let timer = null;
+    const finish = () => {
+      deliver.current = null;
+      clearTimeout(timer);
+      clearInterval(ticker);
+      reply(steps?.length ? { thinking: completedThinking(steps, Date.now() - stamp) } : undefined);
+      setThinking(undefined);
+      setIsThinking(false);
+    };
+    timer = setTimeout(finish, duration);
+    pending.current.push(timer);
+    deliver.current = finish;
   }, []);
 
   const generalReply = useCallback(
@@ -303,29 +313,39 @@ export default function IrisChat({ open, onOpenChange, product, request }) {
 
   const closeIris = useCallback(() => onOpenChange(false), [onOpenChange]);
   const copilot = useAlertCopilot({ respond, user, closeIris, generalReply });
-  const startCopilot = useRef(copilot.actions.start);
-  startCopilot.current = copilot.actions.start;
+  const clearance = useClearanceCopilot({ respond, user, closeIris, generalReply });
+  // The guided workflows Iris can run; any other mode is a general question.
+  const workflows = { alerts: copilot.actions, clearance: clearance.actions };
+  const workflowsRef = useRef(workflows);
+  workflowsRef.current = workflows;
 
-  // Every "Create via Iris" starts a fresh session: the chatbot is remounted so none of its
+  // Every workflow request starts a fresh session: the chatbot is remounted so none of its
   // own state (draft input, expanded steps, scroll) survives from the previous conversation.
-  useEffect(() => {
-    if (request?.mode !== 'alerts') return;
-    setMode('alerts');
+  const startWorkflow = useCallback((nextMode, intent) => {
+    setMode(nextMode);
     setSession((n) => n + 1);
     pending.current.forEach(clearTimeout);
     pending.current = [];
+    deliver.current = null;
     setIsThinking(false);
     setThinking(undefined);
     setMessages([CONVERSATION_START]);
-    startCopilot.current();
-  }, [request]);
+    workflowsRef.current[nextMode].start(intent);
+  }, []);
 
   useEffect(() => {
-    if (session > 0) setIrisLayout('Full Screen');
-  }, [session]);
+    if (workflowsRef.current[request?.mode]) startWorkflow(request.mode, request.intent);
+  }, [request, startWorkflow]);
+
+  // Iris always opens in full screen; the user can still switch layout from its menu.
+  useEffect(() => {
+    if (open) setIrisLayout('Full Screen');
+  }, [open, session]);
 
   useEffect(() => {
-    if (!open) alertActions.revealCreated();
+    if (open) return;
+    alertActions.revealCreated();
+    clearanceActions.revealUnseen();
   }, [open]);
 
   // Follow Iris while it works, so the progress steps are never below the fold.
@@ -341,8 +361,8 @@ export default function IrisChat({ open, onOpenChange, product, request }) {
 
   const send = (message) => {
     const text = String(message.text);
-    if (mode === 'alerts') {
-      copilot.actions.send(text);
+    if (workflows[mode]) {
+      workflows[mode].send(text);
       return;
     }
     respond(text, () => replyTo(text, fullName));
@@ -351,37 +371,44 @@ export default function IrisChat({ open, onOpenChange, product, request }) {
   const stop = () => {
     pending.current.forEach(clearTimeout);
     pending.current = [];
+    deliver.current = null;
     setIsThinking(false);
     setThinking(undefined);
   };
 
   const reset = () => {
     stop();
+    if (mode === 'clearance') {
+      startWorkflow(mode);
+      return;
+    }
     setMode('general');
     setMessages([]);
   };
 
   return (
     <CopilotContext.Provider value={copilot.context}>
-      <ChatBotComponent
-        key={session}
-        isChatBotOpen={open}
-        setIsChatBotOpen={onOpenChange}
-        onClose={closeIris}
-        userName={fullName.split(' ')[0]}
-        conversation={conversation}
-        onSendIconClick={send}
-        isAssistantThinking={isThinking}
-        thinking={thinking}
-        isStopIcon={isThinking}
-        onStopIconClick={stop}
-        handleNewChatClick={reset}
-        suggestedPrompts={PRODUCT_PROMPTS[product] ?? []}
-        modelOptions={MODEL_OPTIONS}
-        selectedModel={model}
-        onModelChange={setModel}
-        footerText="AI-generated responses may contain errors—please verify important information"
-      />
+      <ClearanceContext.Provider value={clearance.context}>
+        <ChatBotComponent
+          key={session}
+          isChatBotOpen={open}
+          setIsChatBotOpen={onOpenChange}
+          onClose={closeIris}
+          userName={fullName.split(' ')[0]}
+          conversation={conversation}
+          onSendIconClick={send}
+          isAssistantThinking={isThinking}
+          thinking={thinking}
+          isStopIcon={isThinking}
+          onStopIconClick={stop}
+          handleNewChatClick={reset}
+          suggestedPrompts={PRODUCT_PROMPTS[product] ?? []}
+          modelOptions={MODEL_OPTIONS}
+          selectedModel={model}
+          onModelChange={setModel}
+          footerText="AI-generated responses may contain errors—please verify important information"
+        />
+      </ClearanceContext.Provider>
     </CopilotContext.Provider>
   );
 }

@@ -9,9 +9,10 @@ import { IrisContext } from './irisContext';
 /**
  * Post-login chrome: impact-ui Sidebar + Header around page content.
  * Each route may define `path`; clicking it navigates there.
- * Pages that pass `irisProduct` get the "Ask Iris" button and its side panel.
+ * Pages that pass `irisProduct` get the "Ask Iris" button. With `irisMode`, the button starts
+ * that guided workflow the first time and returns to the same conversation after that.
  */
-export default function AppShell({ routes, activeRoute, headerProps, irisProduct, children }) {
+export default function AppShell({ routes, activeRoute, headerProps, irisProduct, irisMode, children }) {
   const navigate = useNavigate();
   const user = getCurrentUser();
   const [sidebarOpen, setSidebarOpen] = useState(false);
@@ -19,8 +20,8 @@ export default function AppShell({ routes, activeRoute, headerProps, irisProduct
   const [irisRequest, setIrisRequest] = useState(null);
   const iris = useMemo(
     () => ({
-      openIris: (mode = 'general') => {
-        setIrisRequest({ mode, at: Date.now() });
+      openIris: (mode = 'general', intent = undefined) => {
+        setIrisRequest({ mode, intent, at: Date.now() });
         setIrisOpen(true);
       },
     }),
@@ -30,6 +31,11 @@ export default function AppShell({ routes, activeRoute, headerProps, irisProduct
   const handleLogout = () => {
     logout();
     navigate('/login', { replace: true });
+  };
+
+  const handleAskIris = () => {
+    if (!irisOpen && irisMode && !irisRequest) iris.openIris(irisMode);
+    else setIrisOpen((open) => !open);
   };
 
   const handleRouteChange = (route) => {
@@ -44,6 +50,7 @@ export default function AppShell({ routes, activeRoute, headerProps, irisProduct
         setIsOpen={setSidebarOpen}
         handleClose={() => setSidebarOpen((open) => !open)}
         routes={routes}
+        visibleModulesCount={routes.length}
         parentActive={activeRoute}
         handleParentRouteChange={handleRouteChange}
         handleChildRouteChange={(_, child) => handleRouteChange(child)}
@@ -59,7 +66,7 @@ export default function AppShell({ routes, activeRoute, headerProps, irisProduct
           showHelpIcon={false}
           showMessageIcon={false}
           showChatBotIcon={Boolean(irisProduct)}
-          handleChatBotClick={() => setIrisOpen((open) => !open)}
+          handleChatBotClick={handleAskIris}
           dropMenuOptions={[{ label: user?.name ?? 'User' }, { label: 'Log out', onClick: handleLogout }]}
           {...headerProps}
         />

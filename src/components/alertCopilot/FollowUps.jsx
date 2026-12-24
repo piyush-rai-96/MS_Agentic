@@ -58,7 +58,7 @@ function useMenuInView(isOpen) {
   return ref;
 }
 
-function SingleSelect({ label, values, value, onChange, disabled, isRequired = false }) {
+export function SingleSelect({ label, values, value, onChange, disabled, isRequired = false }) {
   const select = useSelectState(options(values), optionFor(value));
   const { setCurrentOptions, setSelectedOptions } = select;
   const key = values.join('|');
