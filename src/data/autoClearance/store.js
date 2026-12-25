@@ -132,6 +132,26 @@ export const clearanceActions = {
     return publishVersion(configId, target.groups, { user, summary: `Restored from v${version}` });
   },
 
+  /**
+   * Widens a rule to watch one more class, as a new version (used by UC16 Extend Clearance Rule
+   * for an excluded class). Once covered, the opportunity scan stops flagging the class.
+   */
+  extendRuleClass(configId, className, user) {
+    const config = state.configs.find((c) => c.id === configId);
+    if (!config || config.classes.includes(className)) return config ?? null;
+    patchConfig(configId, (c) => ({
+      ...c,
+      classes: [...c.classes, className],
+      version: c.version + 1,
+      summary: `Added ${className} to the watched classes`,
+      modifiedBy: user?.name ?? c.modifiedBy,
+      modifiedOn: EVAL_DATE,
+      versions: [{ version: c.version, groups: c.groups, summary: c.summary ?? null, savedBy: c.modifiedBy, savedOn: c.modifiedOn }, ...c.versions],
+    }));
+    unseenId = configId;
+    return state.configs.find((c) => c.id === configId);
+  },
+
   /** Shows a setup on the landing page, selected and highlighted, widening the filters if they hide it. */
   focusConfig(id) {
     const config = state.configs.find((c) => c.id === id);

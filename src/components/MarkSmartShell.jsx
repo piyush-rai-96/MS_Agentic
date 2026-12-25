@@ -2,6 +2,9 @@ import { useNavigate } from 'react-router-dom';
 import { Select } from 'impact-ui/Select';
 import AppShell from './AppShell';
 import useSelectState from '../hooks/useSelectState';
+import { listOpportunities } from '../data/opportunityScan/engine';
+import { opportunityActions, useOpportunityStore } from '../data/opportunityScan/store';
+import { useClearanceStore } from '../data/autoClearance/store';
 import { AlertIcon, AnalyticsIcon, ClearanceIcon, DashboardIcon, SettingsIcon, TagIcon, WorkbenchIcon } from '../icons';
 
 export const MARKSMART_ROUTES = [
@@ -36,8 +39,21 @@ function ProductSwitcher() {
   );
 }
 
+/** The scan notification behind the header bell: a dot until the planner opens it. */
+function useOpportunityNotification() {
+  const open = listOpportunities(useOpportunityStore(), useClearanceStore()).open;
+  const read = useOpportunityStore().notificationsRead;
+  return {
+    mode: 'opportunities',
+    intent: { type: 'overview' },
+    indicator: !read && open.length > 0,
+    onOpen: opportunityActions.markNotificationsRead,
+  };
+}
+
 /** Sidebar, header and Iris shared by every MarkSmart page. */
 export default function MarkSmartShell({ activeRoute, irisMode, children }) {
+  const irisNotification = useOpportunityNotification();
   return (
     <AppShell
       routes={MARKSMART_ROUTES}
@@ -51,6 +67,7 @@ export default function MarkSmartShell({ activeRoute, irisMode, children }) {
       }}
       irisProduct="marksmart"
       irisMode={irisMode}
+      irisNotification={irisNotification}
     >
       {children}
     </AppShell>

@@ -54,23 +54,13 @@ export default function ApprovalAlerts() {
   const tabs = useMemo(getApprovalAlertTabs, []);
   const [tab, setTab] = useState('14days');
 
+  const tabNames = tabs.map((t) => ({ value: t.value, label: tabLabel(t), icon: tabIcon(t), iconPosition: 'start' }));
+  const tabPanels = tabs.map((t) => <StageRow key={t.value} counts={t.counts} />);
+
   return (
     <section className="approval-alerts" aria-label="Approval Alerts">
       <h3 className="approval-alerts-title">Approval Alerts</h3>
-      <Tabs
-        className="approval-tabs"
-        value={tab}
-        onChange={(_, value) => setTab(value)}
-        tabNames={tabs.map((t) => ({
-          value: t.value,
-          label: tabLabel(t),
-          icon: tabIcon(t),
-          iconPosition: 'start',
-        }))}
-        tabPanels={tabs.map((t) => (
-          <StageRow key={t.value} counts={t.counts} />
-        ))}
-      />
+      <Tabs className="approval-tabs" value={tab} onChange={(_, value) => setTab(value)} tabNames={tabNames} tabPanels={tabPanels} />
     </section>
   );
 }

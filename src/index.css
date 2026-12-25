@@ -2856,3 +2856,967 @@ body {
   }
 
 }
+
+/* ---------- UC16 Opportunity alerts ---------- */
+
+/* Dashboard: the Agent alert, shown once filters are applied. */
+.dd-sections > .opp-alert.MuiCard-root {
+  flex-shrink: 0;
+}
+
+.opp-alert.MuiCard-root {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px 28px;
+  max-width: none;
+  padding: 18px 22px;
+  border: 1px solid #d5dafb;
+  border-radius: 14px;
+  box-shadow: 0 8px 24px -18px rgba(66, 89, 238, 0.55);
+  background: linear-gradient(105deg, #eceefd 0%, #f7f8fe 38%, #ffffff 75%);
+  cursor: pointer;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.opp-alert.MuiCard-root:hover {
+  border-color: #b3bdf8;
+  box-shadow: 0 12px 28px -18px rgba(66, 89, 238, 0.7);
+}
+
+.opp-alert-main {
+  display: flex;
+  flex: 1 1 320px;
+  align-items: center;
+  gap: 16px;
+  min-width: 260px;
+}
+
+.opp-alert-icon {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 46px;
+  height: 46px;
+  border-radius: 13px;
+  color: #fff;
+  background: linear-gradient(135deg, #4259ee, #3649c6);
+}
+
+.opp-alert-body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+}
+
+.opp-alert-eyebrow {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #4259ee;
+}
+
+.opp-alert-title {
+  margin: 0;
+  font-size: 18px;
+  line-height: 1.35;
+  color: #0d152c;
+}
+
+.opp-alert-text {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.5;
+  color: #41485a;
+}
+
+.opp-alert-meta {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 3px;
+}
+
+.opp-alert-aside {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px 24px;
+}
+
+.opp-alert-metrics {
+  display: flex;
+  gap: 24px;
+}
+
+.opp-alert-metrics > div {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.opp-alert-metrics strong {
+  font-size: 20px;
+  color: #0d152c;
+  font-variant-numeric: tabular-nums;
+}
+
+.opp-alert-metrics span {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: #7a8294;
+}
+
+.opp-alert-cta {
+  flex-shrink: 0;
+}
+
+/* Overview: opportunities grouped by exit window as cards. */
+.opp-groups {
+  display: flex;
+  flex-direction: column;
+}
+
+.opp-group {
+  display: flex;
+  flex-direction: column;
+}
+
+.opp-group-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 9px 16px;
+  border-top: 1px solid #e4e8fc;
+  background: #f5f6fa;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: #60697d;
+}
+
+.opp-group-context {
+  margin: 0;
+  padding: 8px 16px 0;
+  font-size: 12px;
+  line-height: 1.5;
+  color: #60697d;
+}
+
+.opp-card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
+  gap: 12px;
+  padding: 12px 16px;
+}
+
+.copilot .opp-card.MuiCard-root {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  max-width: none;
+  padding: 14px 14px 14px 13px;
+  border: 1px solid #e4e8fc;
+  border-left: 3px solid #c3cbf7;
+  border-radius: 12px;
+  background: #fff;
+  cursor: pointer;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.copilot .opp-card.is-high.MuiCard-root {
+  border-left-color: #f0b4b6;
+}
+
+.copilot .opp-card.is-medium.MuiCard-root {
+  border-left-color: #f3d19b;
+}
+
+.copilot .opp-card.MuiCard-root:hover,
+.copilot .opp-card.MuiCard-root:focus-visible {
+  border-color: #b3bdf8;
+  box-shadow: 0 10px 24px -20px rgba(66, 89, 238, 0.8);
+}
+
+.opp-card-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.opp-card-title {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  font-weight: 600;
+  color: #1f2b4d;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.opp-card-risk {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  font-variant-numeric: tabular-nums;
+}
+
+.opp-card-risk strong {
+  font-size: 15px;
+  color: #0d152c;
+}
+
+.opp-card-risk-label {
+  font-size: 9px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #8a93a8;
+  margin-top: -3px;
+}
+
+.opp-card-insight {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.45;
+  color: #60697d;
+}
+
+.opp-card-metrics {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  padding-top: 9px;
+  border-top: 1px solid #eef1fb;
+  font-size: 12px;
+  color: #60697d;
+  font-variant-numeric: tabular-nums;
+}
+
+.opp-stepper {
+  padding: 6px 2px 2px;
+}
+
+.opp-stepper .MuiStepLabel-label {
+  font-size: 13px;
+}
+
+.opp-card-foot {
+  margin-top: 2px;
+}
+
+/* Strategy recommendation. */
+.opp-group-rule {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.5;
+  color: #41485a;
+}
+
+.opp-members {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid #e4e7f0;
+  border-radius: 10px;
+}
+
+.opp-member {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 12px;
+  font-size: 13px;
+}
+
+.opp-member + .opp-member {
+  border-top: 1px solid #eef0f6;
+}
+
+.opp-member.is-off {
+  opacity: 0.55;
+}
+
+.opp-member-main {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+}
+
+.opp-member-title {
+  font-weight: 600;
+  color: #1f2b4d;
+}
+
+.opp-member-value {
+  color: #0d152c;
+  font-variant-numeric: tabular-nums;
+}
+
+.opp-map-cap {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  max-width: 280px;
+}
+
+/* Shared pieces. */
+.opp-badges {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.opp-facts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+  gap: 8px;
+  margin: 0;
+}
+
+.opp-facts > div {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  background: #f5f6fa;
+}
+
+.opp-facts dt {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #7a8294;
+}
+
+.opp-facts dd {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 600;
+  color: #1f2b4d;
+  font-variant-numeric: tabular-nums;
+}
+
+.opp-actions {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.opp-empty {
+  margin: 0;
+  padding: 18px;
+  font-size: 13px;
+  color: #60697d;
+  text-align: center;
+}
+
+/* Overview: the ranked list of opportunities. */
+.copilot .opp-overview.MuiCard-root {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.opp-overview .copilot-summary-stats {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.opp-filters {
+  padding: 10px 16px;
+  border-top: 1px solid #d9dde7;
+}
+
+.opp-row-head,
+.copilot .opp-row.MuiCard-root {
+  display: grid;
+  grid-template-columns: 22px 28px minmax(0, 1fr) 92px 190px;
+  align-items: center;
+  column-gap: 12px;
+  padding: 11px 16px;
+}
+
+.opp-row-head {
+  padding-block: 7px;
+  border-block: 1px solid #e4e8fc;
+  background: #f5f6fa;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #7a8294;
+}
+
+.opp-row-head > :nth-child(2) {
+  grid-column: 2 / span 2;
+}
+
+.opp-row-head > :nth-child(3) {
+  text-align: right;
+}
+
+.copilot .opp-row.MuiCard-root {
+  border: 0;
+  border-radius: 0;
+  border-bottom: 1px solid #eef0f6;
+  cursor: pointer;
+}
+
+.copilot .opp-row.MuiCard-root:last-child {
+  border-bottom: 0;
+}
+
+.copilot .opp-row.MuiCard-root:hover,
+.copilot .opp-row.MuiCard-root:focus-visible {
+  background: #f6f7fe;
+}
+
+.opp-row-rank {
+  font-size: 13px;
+  font-weight: 700;
+  color: #7a8294;
+  font-variant-numeric: tabular-nums;
+}
+
+.opp-row-main {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 3px;
+  min-width: 0;
+}
+
+.opp-row-title {
+  font-weight: 600;
+  color: #1f2b4d;
+}
+
+.opp-row-risk {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  font-variant-numeric: tabular-nums;
+}
+
+.opp-row-time {
+  font-size: 12px;
+  color: #60697d;
+}
+
+.opp-row-time.is-high {
+  font-weight: 600;
+  color: #c5343a;
+}
+
+.opp-row-next {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #4259ee;
+}
+
+@container copilot (max-width: 640px) {
+  .opp-row-head {
+    display: none;
+  }
+
+  .copilot .opp-row.MuiCard-root {
+    grid-template-columns: 22px 28px minmax(0, 1fr) auto;
+  }
+
+  .opp-row-next {
+    grid-column: 3 / -1;
+    justify-content: flex-start;
+  }
+}
+
+/* Detail view sections. */
+.opp-detail-section {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px 18px 14px;
+  border-top: 1px solid #eef0f6;
+}
+
+.opp-impact {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr));
+  gap: 10px;
+}
+
+.opp-impact-tile {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 11px 14px;
+  border: 1px solid #e4e8fc;
+  border-radius: 10px;
+  font-size: 12px;
+  color: #60697d;
+}
+
+.opp-impact-tile strong {
+  font-size: 19px;
+  line-height: 1.3;
+  color: #0d152c;
+  font-variant-numeric: tabular-nums;
+}
+
+.opp-impact-tile.is-risk {
+  border-color: #f6d5d6;
+  background: #fdf6f6;
+}
+
+.opp-impact-tile.is-plan {
+  border-color: #cfd6fb;
+  background: #f4f6fe;
+}
+
+/* Simulation results: IA Recommended vs Finalized rows across the headline measures. */
+.opp-sim {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.opp-sim-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  border: 1px solid #e4e8fc;
+  border-radius: 12px;
+  background: #fff;
+}
+
+.opp-sim-row.is-ia {
+  border-color: #d9ccf6;
+  background: #faf7ff;
+}
+
+.opp-sim-row.is-fa {
+  border-color: #cfe6d4;
+  background: #f6fbf6;
+}
+
+.opp-sim-label {
+  flex-shrink: 0;
+  width: 92px;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+.opp-sim-row.is-ia .opp-sim-label {
+  color: #7c4fd6;
+}
+
+.opp-sim-row.is-fa .opp-sim-label {
+  color: #1f8a53;
+}
+
+.opp-sim-metrics {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px 12px;
+  flex: 1;
+  min-width: 0;
+}
+
+.opp-sim-metric {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  font-size: 10px;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: #8a93a8;
+}
+
+.opp-sim-metric strong {
+  font-size: 15px;
+  text-transform: none;
+  letter-spacing: 0;
+  color: #0d152c;
+  font-variant-numeric: tabular-nums;
+}
+
+@container copilot (max-width: 600px) {
+  .opp-sim-row {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .opp-sim-metrics {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.opp-steps {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 0;
+  padding-left: 20px;
+  list-style: decimal;
+}
+
+.opp-steps li::marker {
+  font-weight: 700;
+  color: #4259ee;
+}
+
+/* Guided strategy creation. */
+.opp-stepper {
+  padding: 8px 12px 0;
+  border-bottom: 1px solid #eef0f6;
+}
+
+.copilot .opp-wizard .opp-review-body {
+  gap: 16px;
+}
+
+.opp-wizard-section {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.opp-wizard-section-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.opp-wizard-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+  gap: 12px;
+  align-items: end;
+}
+
+.opp-wizard-total {
+  padding: 7px 0;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.copilot .opp-pcds,
+.copilot .opp-objectives {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.copilot .opp-pcds {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 8px;
+}
+
+.opp-pcds li {
+  display: flex;
+  flex-direction: column;
+  padding: 8px 11px;
+  border-radius: 8px;
+  background: #f1f3fe;
+  font-size: 12px;
+  color: #60697d;
+}
+
+.opp-pcds li strong {
+  color: #1f2b4d;
+}
+
+.opp-objectives {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.opp-objectives li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+}
+
+.opp-guardrails {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid #e4e7f0;
+  border-radius: 10px;
+}
+
+.opp-guardrail {
+  display: grid;
+  grid-template-columns: 44px minmax(120px, 1fr) 76px 76px 96px 64px;
+  align-items: center;
+  column-gap: 10px;
+  padding: 7px 12px;
+  font-size: 13px;
+}
+
+.opp-guardrail + .opp-guardrail {
+  border-top: 1px solid #eef0f6;
+}
+
+.opp-guardrail.is-off .opp-guardrail-label {
+  color: #9aa1b2;
+  text-decoration: line-through;
+}
+
+.opp-guardrail-none {
+  text-align: center;
+  color: #60697d;
+}
+
+@container copilot (max-width: 600px) {
+  .opp-guardrail {
+    grid-template-columns: 44px minmax(0, 1fr) 76px 76px;
+    row-gap: 6px;
+  }
+}
+
+.opp-kpis {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(128px, 1fr));
+  gap: 8px;
+}
+
+.opp-kpi {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: #f5f6fa;
+  font-size: 11px;
+  line-height: 1.4;
+  color: #60697d;
+}
+
+.opp-kpi strong {
+  font-size: 18px;
+  color: #0d152c;
+  font-variant-numeric: tabular-nums;
+}
+
+.opp-kpi.is-short {
+  background: #fff8e6;
+}
+
+.opp-discounts {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+  gap: 8px;
+}
+
+.opp-done-line {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 12px;
+  font-weight: 500;
+  color: #60697d;
+}
+
+.opp-done-line svg {
+  flex-shrink: 0;
+  color: #1fa865;
+}
+
+.copilot .opp-timeline {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.opp-timeline li {
+  padding: 5px 11px;
+  border: 1px solid #d9dde7;
+  border-radius: 999px;
+  font-size: 12px;
+  color: #60697d;
+}
+
+.opp-timeline li.is-done {
+  border-color: #bfe5d1;
+  color: #146c3f;
+  background: #ebf7f1;
+}
+
+.opp-timeline li.is-now {
+  border-color: #4259ee;
+  font-weight: 600;
+  color: #3649c6;
+  background: #eceefd;
+}
+
+/* Iris replies: lists, detail and reviews. */
+.copilot .opp-summary.MuiCard-root {
+  gap: 0;
+}
+
+.opp-line {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 12px 16px;
+}
+
+.opp-line + .opp-line {
+  border-top: 1px solid #eef0f6;
+}
+
+.opp-line-icon {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  color: #4259ee;
+  background: #f1f3fe;
+}
+
+.opp-line-body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.opp-line-meta {
+  font-size: 12px;
+  line-height: 1.45;
+  color: #60697d;
+}
+
+.opp-line-side {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 4px;
+  flex-shrink: 0;
+  font-variant-numeric: tabular-nums;
+}
+
+.copilot .opp-detail.MuiCard-root {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.opp-detail-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 18px;
+  border-bottom: 1px solid #eef0f6;
+}
+
+.opp-detail-title {
+  flex: 1;
+  min-width: 160px;
+  font-size: 15px;
+  font-weight: 600;
+  color: #1f2b4d;
+}
+
+.opp-detail-title .copilot-hint {
+  margin-left: 8px;
+}
+
+.opp-detail .opp-facts {
+  padding: 14px 18px;
+}
+
+.opp-detail-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 12px 18px;
+  border-top: 1px solid #eef0f6;
+  background: #fafbfe;
+}
+
+.opp-review-body {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 16px 20px;
+}
+
+.copilot .opp-review-body > .opp-review-rule {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.4;
+  color: #0d152c;
+}
+
+.opp-review-tiles {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+  gap: 10px;
+  margin: 4px 0 0;
+}
+
+.opp-review-tiles > div {
+  padding: 10px 14px;
+  border-radius: 10px;
+  background: #f5f6fa;
+}
+
+.opp-review-tiles dt {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #7a8294;
+}
+
+.opp-review-tiles dd {
+  margin: 2px 0 0;
+  font-size: 13px;
+  font-weight: 600;
+  color: #1f2b4d;
+}
+
+.copilot .opp-dismiss.MuiCard-root {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}

@@ -2,6 +2,8 @@
 // source for the Strategies table, the Approval Alerts counts, the KPI Overview chart
 // and the strategy KPI cards, so all of them agree with each other.
 
+import { shortDate } from './autoClearance/engine';
+
 /** Dashboard "today": alert windows and till-date values are measured from here. */
 export const AS_OF = '2026-12-21';
 const FISCAL_PERIOD_START = '2026-11-01'; // FW44 2026
@@ -411,6 +413,41 @@ export function getStrategyTable({ viewBy, criticality, stages }) {
     : null;
 
   return { rows, total };
+}
+
+/**
+ * A plain-language snapshot of one live strategy, for the "strategy you're adding to" overview in
+ * the agentic Add-Stores flow: who owns it, where it is in approval, its current scope and the
+ * finalized plan's headline numbers. Reads the same ROWS as the Strategies table, so they agree.
+ */
+export function getStrategyOverview(strategy) {
+  const rows = ROWS.filter((r) => r.strategy === strategy);
+  if (!rows.length) return null;
+  const starts = rows.map((r) => r.start).sort();
+  const ends = rows.map((r) => r.end).sort();
+  const comboCounts = sumCombos(rows);
+  const stage = APPROVAL_STAGES.find((s) => s.id === stageOf(comboCounts));
+  const next = getNextPcdStart(strategy);
+  return {
+    strategy,
+    createdBy: [...new Set(rows.map((r) => r.createdBy))].join(', '),
+    criticality: rows[0].criticality,
+    stage: stage?.label ?? '—',
+    stageId: stage?.id ?? null,
+    products: Math.max(...rows.map((r) => r.products)),
+    stores: Math.max(...rows.map((r) => r.stores)),
+    pcds: rows.length,
+    dateRange: `${shortDate(starts[0])} \u2013 ${shortDate(ends.at(-1))}`,
+    nextPcd: next ? shortDate(next) : null,
+    fa: deriveKpis(sumValues(rows, 'finalized')),
+  };
+}
+
+/** Start date of a live strategy's next price change after AS_OF, or null. */
+export function getNextPcdStart(strategy) {
+  return PCDS.filter((p) => p.strategy === strategy && daysFromAsOf(p.start) > 0)
+    .map((p) => p.start)
+    .sort()[0] ?? null;
 }
 
 /** PCDs whose price change goes live within `days` days of AS_OF, soonest first. */

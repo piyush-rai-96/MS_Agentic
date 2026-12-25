@@ -12,7 +12,7 @@ import { IrisContext } from './irisContext';
  * Pages that pass `irisProduct` get the "Ask Iris" button. With `irisMode`, the button starts
  * that guided workflow the first time and returns to the same conversation after that.
  */
-export default function AppShell({ routes, activeRoute, headerProps, irisProduct, irisMode, children }) {
+export default function AppShell({ routes, activeRoute, headerProps, irisProduct, irisMode, irisNotification, children }) {
   const navigate = useNavigate();
   const user = getCurrentUser();
   const [sidebarOpen, setSidebarOpen] = useState(false);
@@ -36,6 +36,12 @@ export default function AppShell({ routes, activeRoute, headerProps, irisProduct
   const handleAskIris = () => {
     if (!irisOpen && irisMode && !irisRequest) iris.openIris(irisMode);
     else setIrisOpen((open) => !open);
+  };
+
+  const handleNotification = () => {
+    if (!irisNotification) return;
+    iris.openIris(irisNotification.mode, irisNotification.intent);
+    irisNotification.onOpen?.();
   };
 
   const handleRouteChange = (route) => {
@@ -63,6 +69,8 @@ export default function AppShell({ routes, activeRoute, headerProps, irisProduct
           userName={user?.name}
           handleLogoClick={() => navigate('/home')}
           showNotificationIcon
+          notificationIndicator={Boolean(irisNotification?.indicator)}
+          handleNotificationClick={irisNotification ? handleNotification : undefined}
           showHelpIcon={false}
           showMessageIcon={false}
           showChatBotIcon={Boolean(irisProduct)}
@@ -77,7 +85,7 @@ export default function AppShell({ routes, activeRoute, headerProps, irisProduct
       </div>
 
       {irisProduct && (
-        <IrisChat open={irisOpen} onOpenChange={setIrisOpen} product={irisProduct} request={irisRequest} />
+        <IrisChat open={irisOpen} onOpenChange={setIrisOpen} product={irisProduct} request={irisRequest} onNavigate={navigate} />
       )}
     </div>
   );

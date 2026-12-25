@@ -5,6 +5,8 @@ import { CopilotContext } from './alertCopilot/conversation';
 import useAlertCopilot from './alertCopilot/useAlertCopilot';
 import { ClearanceContext } from './clearance/context';
 import useClearanceCopilot from './clearance/useClearanceCopilot';
+import { OpportunityContext } from './opportunities/context';
+import useOpportunityCopilot from './opportunities/useOpportunityCopilot';
 import { alertActions } from '../data/alertStore';
 import { clearanceActions } from '../data/autoClearance/store';
 import { getStrategyKpiTotals, getStrategyTable, getUpcomingPcds, STRATEGY_PERIOD_LABEL } from '../data/strategies';
@@ -21,6 +23,7 @@ const MODEL_OPTIONS = [
 /** Suggested prompts and answers per product; Iris only knows the product it is opened from. */
 const PRODUCT_PROMPTS = {
   marksmart: [
+    { id: 'opportunities', label: 'What markdown opportunities did you find this week?' },
     { id: 'upcoming', label: 'List the strategies going live in the next 7 days' },
     { id: 'gm', label: 'Compare finalized vs IA recommended GM $ for this period' },
     { id: 'markdown', label: 'Which strategies carry the deepest markdown %?' },
@@ -229,7 +232,7 @@ async function setIrisLayout(target) {
 }
 
 /** Iris for the current product, greeting the signed-in user. */
-export default function IrisChat({ open, onOpenChange, product, request }) {
+export default function IrisChat({ open, onOpenChange, product, request, onNavigate }) {
   const user = getCurrentUser();
   const fullName = user?.name ?? 'there';
   const [messages, setMessages] = useState([]);
@@ -314,8 +317,9 @@ export default function IrisChat({ open, onOpenChange, product, request }) {
   const closeIris = useCallback(() => onOpenChange(false), [onOpenChange]);
   const copilot = useAlertCopilot({ respond, user, closeIris, generalReply });
   const clearance = useClearanceCopilot({ respond, user, closeIris, generalReply });
+  const opportunities = useOpportunityCopilot({ respond, user, closeIris, generalReply, navigate: onNavigate });
   // The guided workflows Iris can run; any other mode is a general question.
-  const workflows = { alerts: copilot.actions, clearance: clearance.actions };
+  const workflows = { alerts: copilot.actions, clearance: clearance.actions, opportunities: opportunities.actions };
   const workflowsRef = useRef(workflows);
   workflowsRef.current = workflows;
 
@@ -365,6 +369,11 @@ export default function IrisChat({ open, onOpenChange, product, request }) {
       workflows[mode].send(text);
       return;
     }
+    if (/opportunit|coverage gap|store gap|uncovered/i.test(text)) {
+      setMode('opportunities');
+      workflows.opportunities.send(text);
+      return;
+    }
     respond(text, () => replyTo(text, fullName));
   };
 
@@ -389,6 +398,7 @@ export default function IrisChat({ open, onOpenChange, product, request }) {
   return (
     <CopilotContext.Provider value={copilot.context}>
       <ClearanceContext.Provider value={clearance.context}>
+       <OpportunityContext.Provider value={opportunities.context}>
         <ChatBotComponent
           key={session}
           isChatBotOpen={open}
@@ -408,6 +418,7 @@ export default function IrisChat({ open, onOpenChange, product, request }) {
           onModelChange={setModel}
           footerText="AI-generated responses may contain errors—please verify important information"
         />
+       </OpportunityContext.Provider>
       </ClearanceContext.Provider>
     </CopilotContext.Provider>
   );
