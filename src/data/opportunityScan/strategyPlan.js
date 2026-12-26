@@ -364,7 +364,9 @@ export function simulateGroupResults(opps, group) {
       st: scopeUnits ? (sold / scopeUnits) * 100 : 0,
       gmPct: sales ? (margin / sales) * 100 : 0,
       aur: units ? sales / units : 0,
-      aum: units ? markdown / units : 0,
+      // AUM here is average unit margin (Sales Margin $ / units), consistent with the Sales Margin
+      // row above it in the simulation view — not the markdown-per-unit used on the dashboard totals.
+      aum: units ? margin / units : 0,
       sales,
       margin,
       units,

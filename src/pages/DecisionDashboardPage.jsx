@@ -7,7 +7,7 @@ import { FiltersStrip } from 'impact-ui/FiltersStrip';
 import { Select } from 'impact-ui/Select';
 import ApprovalAlerts from '../components/ApprovalAlerts';
 import MarkSmartShell from '../components/MarkSmartShell';
-import OpportunityAlertCard from '../components/OpportunityAlerts';
+import IrisAlertCard from '../components/IrisAlertCard';
 import StrategiesTable from '../components/StrategiesTable';
 import KpiSummaryCards from '../components/KpiSummaryCards';
 import TrendChartCard from '../components/TrendChartCard';
@@ -99,7 +99,7 @@ export default function DecisionDashboardPage() {
 
         {hasFilters ? (
           <div className="dd-sections">
-            <OpportunityAlertCard />
+            <IrisAlertCard />
             <TrendChartCard mode={chartMode} onModeChange={setChartMode} />
             <KpiSummaryCards mode={chartMode} />
             <ApprovalAlerts />

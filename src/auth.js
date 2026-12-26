@@ -16,15 +16,10 @@ export function getCurrentUser() {
   const raw = sessionStorage.getItem(AUTH_KEY);
   if (!raw) return null;
   const { email } = JSON.parse(raw);
-  // "piyush.rai@..." -> "Piyush Rai"
-  const name = email
-    .split('@')[0]
-    .split(/[._-]+/)
-    .filter(Boolean)
-    .map((part) => part[0].toUpperCase() + part.slice(1))
-    .join(' ');
-  // No identity service yet: admin accounts hold the governance privileges.
+  // No identity service yet: every prototype session is Sarah Miller, so the UI and audit trail
+  // never show placeholder names. Admin accounts hold the governance privileges.
   const isAdmin = /admin/i.test(email);
+  const name = 'Sarah Miller';
   return {
     email,
     name,

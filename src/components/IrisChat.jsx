@@ -7,6 +7,10 @@ import { ClearanceContext } from './clearance/context';
 import useClearanceCopilot from './clearance/useClearanceCopilot';
 import { OpportunityContext } from './opportunities/context';
 import useOpportunityCopilot from './opportunities/useOpportunityCopilot';
+import { StrategyHealthContext } from './strategyHealth/context';
+import useStrategyHealthCopilot from './strategyHealth/useStrategyHealthCopilot';
+import StrategyCanvas from './strategyHealth/canvas/StrategyCanvas';
+import { canvasActions } from '../data/strategyHealth/canvasStore';
 import { alertActions } from '../data/alertStore';
 import { clearanceActions } from '../data/autoClearance/store';
 import { getStrategyKpiTotals, getStrategyTable, getUpcomingPcds, STRATEGY_PERIOD_LABEL } from '../data/strategies';
@@ -253,7 +257,7 @@ export default function IrisChat({ open, onOpenChange, product, request, onNavig
    * Posts the user's turn (when given), then the assistant reply from `render` after a thinking
    * pause. With `steps`, the pause shows Iris's step-by-step progress spread across `delay`.
    */
-  const respond = useCallback((userText, render, { immediate = false, delay, steps } = {}) => {
+  const respond = useCallback((userText, render, { immediate = false, delay, steps, keepTrace = true } = {}) => {
     deliver.current?.();
     const stamp = Date.now();
     if (userText) {
@@ -297,7 +301,7 @@ export default function IrisChat({ open, onOpenChange, product, request, onNavig
       deliver.current = null;
       clearTimeout(timer);
       clearInterval(ticker);
-      reply(steps?.length ? { thinking: completedThinking(steps, Date.now() - stamp) } : undefined);
+      reply(steps?.length && keepTrace ? { thinking: completedThinking(steps, Date.now() - stamp) } : undefined);
       setThinking(undefined);
       setIsThinking(false);
     };
@@ -318,8 +322,14 @@ export default function IrisChat({ open, onOpenChange, product, request, onNavig
   const copilot = useAlertCopilot({ respond, user, closeIris, generalReply });
   const clearance = useClearanceCopilot({ respond, user, closeIris, generalReply });
   const opportunities = useOpportunityCopilot({ respond, user, closeIris, generalReply, navigate: onNavigate });
+  const health = useStrategyHealthCopilot({ respond, user, generalReply, navigate: onNavigate, closeIris });
   // The guided workflows Iris can run; any other mode is a general question.
-  const workflows = { alerts: copilot.actions, clearance: clearance.actions, opportunities: opportunities.actions };
+  const workflows = {
+    alerts: copilot.actions,
+    clearance: clearance.actions,
+    opportunities: opportunities.actions,
+    health: health.actions,
+  };
   const workflowsRef = useRef(workflows);
   workflowsRef.current = workflows;
 
@@ -334,6 +344,7 @@ export default function IrisChat({ open, onOpenChange, product, request, onNavig
     setIsThinking(false);
     setThinking(undefined);
     setMessages([CONVERSATION_START]);
+    canvasActions.close();
     workflowsRef.current[nextMode].start(intent);
   }, []);
 
@@ -348,6 +359,7 @@ export default function IrisChat({ open, onOpenChange, product, request, onNavig
 
   useEffect(() => {
     if (open) return;
+    canvasActions.close();
     alertActions.revealCreated();
     clearanceActions.revealUnseen();
   }, [open]);
@@ -387,6 +399,7 @@ export default function IrisChat({ open, onOpenChange, product, request, onNavig
 
   const reset = () => {
     stop();
+    canvasActions.close();
     if (mode === 'clearance') {
       startWorkflow(mode);
       return;
@@ -399,6 +412,7 @@ export default function IrisChat({ open, onOpenChange, product, request, onNavig
     <CopilotContext.Provider value={copilot.context}>
       <ClearanceContext.Provider value={clearance.context}>
        <OpportunityContext.Provider value={opportunities.context}>
+        <StrategyHealthContext.Provider value={health.context}>
         <ChatBotComponent
           key={session}
           isChatBotOpen={open}
@@ -418,6 +432,8 @@ export default function IrisChat({ open, onOpenChange, product, request, onNavig
           onModelChange={setModel}
           footerText="AI-generated responses may contain errors—please verify important information"
         />
+        <StrategyCanvas chatOpen={open} />
+        </StrategyHealthContext.Provider>
        </OpportunityContext.Provider>
       </ClearanceContext.Provider>
     </CopilotContext.Provider>

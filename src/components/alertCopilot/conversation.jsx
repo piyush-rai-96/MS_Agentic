@@ -44,7 +44,7 @@ export function Reveal({ children, className = '' }) {
         </div>
       ))}
       {shown < sections.length && (
-        <div className="copilot-writing" role="status" aria-label="Iris is writing">
+        <div className="copilot-writing" role="status" aria-label="IRIS is writing">
           <Skeleton variant="text" width={280} height={10} />
           <Skeleton variant="text" width={180} height={10} />
         </div>

@@ -6,10 +6,10 @@ import { SparkleIcon, WorkbenchIcon } from '../../icons';
 const OPTIONS = [
   {
     id: 'iris',
-    title: 'Create via Iris',
+    title: 'Create via IRIS',
     badge: 'Recommended',
     description:
-      'Tell Iris what you want to monitor. Iris recommends the right alert, fills in the details with a few quick questions, and gets your approval before going live.',
+      'Tell IRIS what you want to monitor. IRIS recommends the right alert, fills in the details with a few quick questions, and gets your approval before going live.',
     Icon: SparkleIcon,
   },
   {

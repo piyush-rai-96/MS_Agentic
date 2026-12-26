@@ -12,7 +12,7 @@ import { IrisContext } from './irisContext';
  * Pages that pass `irisProduct` get the "Ask Iris" button. With `irisMode`, the button starts
  * that guided workflow the first time and returns to the same conversation after that.
  */
-export default function AppShell({ routes, activeRoute, headerProps, irisProduct, irisMode, irisNotification, children }) {
+export default function AppShell({ routes, activeRoute, headerProps, irisProduct, irisMode, irisNotification, irisAlert, children }) {
   const navigate = useNavigate();
   const user = getCurrentUser();
   const [sidebarOpen, setSidebarOpen] = useState(false);
@@ -34,7 +34,9 @@ export default function AppShell({ routes, activeRoute, headerProps, irisProduct
   };
 
   const handleAskIris = () => {
-    if (!irisOpen && irisMode && !irisRequest) iris.openIris(irisMode);
+    // A live strategy alert takes priority: the icon opens the Strategy Health flow full screen.
+    if (!irisOpen && irisAlert?.active) iris.openIris(irisAlert.mode ?? 'health', irisAlert.intent);
+    else if (!irisOpen && irisMode && !irisRequest) iris.openIris(irisMode);
     else setIrisOpen((open) => !open);
   };
 
@@ -50,7 +52,7 @@ export default function AppShell({ routes, activeRoute, headerProps, irisProduct
   };
 
   return (
-    <div className="app-shell">
+    <div className={`app-shell${irisAlert?.active ? ' has-iris-alert' : ''}`} data-iris-alert={irisAlert?.active ? irisAlert.count ?? 1 : undefined}>
       <Sidebar
         isOpen={sidebarOpen}
         setIsOpen={setSidebarOpen}

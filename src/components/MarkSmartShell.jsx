@@ -5,6 +5,7 @@ import useSelectState from '../hooks/useSelectState';
 import { listOpportunities } from '../data/opportunityScan/engine';
 import { opportunityActions, useOpportunityStore } from '../data/opportunityScan/store';
 import { useClearanceStore } from '../data/autoClearance/store';
+import { isHealthAlertActive, useHealthStore } from '../data/strategyHealth/store';
 import { AlertIcon, AnalyticsIcon, ClearanceIcon, DashboardIcon, SettingsIcon, TagIcon, WorkbenchIcon } from '../icons';
 
 export const MARKSMART_ROUTES = [
@@ -18,7 +19,7 @@ export const MARKSMART_ROUTES = [
 ];
 
 const PRODUCT_OPTIONS = [
-  { label: 'Markdown(Markdown Optimization)', value: 'marksmart' },
+  { label: 'Markdown (MarkSmart)', value: 'marksmart' },
   { label: 'Pricing(Life-Cycle Pricing)', value: 'pricesmart' },
 ];
 
@@ -29,8 +30,8 @@ function ProductSwitcher() {
   return (
     <Select
       {...select}
-      width="170px"
-      minWidth="170px"
+      width="210px"
+      minWidth="210px"
       handleChange={(option) => {
         select.setSelectedOptions(option);
         if (option?.value !== 'marksmart') navigate('/home');
@@ -51,9 +52,16 @@ function useOpportunityNotification() {
   };
 }
 
+/** The red "1" on the Ask IRIS icon: one live strategy needs attention until the planner decides. */
+function useStrategyHealthAlert() {
+  useHealthStore();
+  return { active: isHealthAlertActive(), count: 1, mode: 'health', intent: { type: 'start' } };
+}
+
 /** Sidebar, header and Iris shared by every MarkSmart page. */
 export default function MarkSmartShell({ activeRoute, irisMode, children }) {
   const irisNotification = useOpportunityNotification();
+  const irisAlert = useStrategyHealthAlert();
   return (
     <AppShell
       routes={MARKSMART_ROUTES}
@@ -68,6 +76,7 @@ export default function MarkSmartShell({ activeRoute, irisMode, children }) {
       irisProduct="marksmart"
       irisMode={irisMode}
       irisNotification={irisNotification}
+      irisAlert={irisAlert}
     >
       {children}
     </AppShell>

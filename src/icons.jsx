@@ -234,3 +234,13 @@ export function TargetIcon(props) {
     />
   );
 }
+
+/** A panel with a pencil: opens an editor beside the conversation. */
+export function PanelEditIcon(props) {
+  return (
+    <MaterialIcon
+      d="M5 3h14c1.1 0 2 .9 2 2v5h-2V5h-4v14h-2V5H5v14h5v2H5c-1.1 0-2-.9-2-2V5c0-1.1.9-2 2-2zm14.3 9.6c.3-.3.8-.3 1.1 0l1 1c.3.3.3.8 0 1.1l-.9.9-2.1-2.1zm-1.6 1.6 2.1 2.1-4.7 4.7H13v-2.1z"
+      {...props}
+    />
+  );
+}

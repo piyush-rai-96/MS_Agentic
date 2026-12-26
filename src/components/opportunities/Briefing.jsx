@@ -1,5 +1,4 @@
 import { useState } from 'react';
-import { Button } from 'impact-ui/Button';
 import { Card } from 'impact-ui/Card';
 import { getCurrentUser } from '../../auth';
 import {
@@ -8,19 +7,16 @@ import {
   GAP_TYPES,
   PRICES_LIVE_LABEL,
   resolutionLabel,
-  shortReason,
 } from '../../data/opportunityScan/engine';
 import { greeting } from '../alertCopilot/CopilotMessages';
 import { Heading, Reveal, Say } from '../alertCopilot/conversation';
 import { ChoiceChips } from '../alertCopilot/FollowUps';
 import { GroupedOpps, OppSuggestions, useScan } from './Messages';
-import { useOpportunity } from './context';
 
 const FILTERS = ['all', ...Object.keys(GAP_TYPES)];
 
 /** The structured overview of every open opportunity, grouped by exit window and filterable. */
 export function Overview() {
-  const { actions } = useOpportunity();
   const { open, resolved, totalValue } = useScan();
   const [filter, setFilter] = useState('all');
   const firstName = (getCurrentUser()?.name ?? 'there').split(' ')[0];
@@ -78,19 +74,6 @@ export function Overview() {
         <span className="copilot-hint">
           Actioned this session: {resolved.map((o) => `${o.productGroup} (${resolutionLabel(o.resolution)})`).join(', ')}
         </span>
-      )}
-      {top && (
-        <Say className="copilot-bubble">
-          I&apos;d start with <strong>{top.productGroup}</strong>: {shortReason(top).toLowerCase()}, {formatMoney(top.value)} at
-          risk and {top.weeksToExit} weeks left. Review it and I&apos;ll build the strategy with you, or select any card to explore it.
-        </Say>
-      )}
-      {top && (
-        <div className="copilot-actions">
-          <Button variant="primary" size="small" onClick={() => actions.review(top.id)}>
-            Review {top.productGroup}
-          </Button>
-        </div>
       )}
       {open.length > 0 && (
         <OppSuggestions

@@ -96,7 +96,7 @@ function NameCell({ data, context }) {
               variant="tertiary"
               size="small"
               icon={<SparkleIcon width={14} height={14} />}
-              aria-label={`Ask Iris about ${data.name}`}
+              aria-label={`Ask IRIS about ${data.name}`}
               onClick={ask}
             />
           </span>

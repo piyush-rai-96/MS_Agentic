@@ -656,7 +656,7 @@ export function toAlertFields(draft) {
     runTiming: draft.runTiming,
     blocksApproval: draft.blocksApproval,
     rule: ruleText(draft.rule),
-    source: 'Iris',
+    source: 'IRIS',
     scenarioId: draft.scenarioId,
     ...(draft.scope === 'Strategy' && { covers: blastRadius(draft).eligible.map((s) => s.strategy) }),
   };
